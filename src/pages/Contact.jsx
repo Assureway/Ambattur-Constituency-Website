@@ -18,14 +18,6 @@ export default function Contact() {
             <dt>{t('Email', 'மின்னஞ்சல்')}</dt><dd>{tbc}</dd>
             <dt>{t('Hours', 'நேரம்')}</dt><dd>{t('Monday to Friday, 10 am to 5.30 pm', 'திங்கள் – வெள்ளி, காலை 10 – மாலை 5.30')}</dd>
           </dl>
-          <h2 className="detail-sub">{t('Useful links', 'பயனுள்ள இணைப்புகள்')}</h2>
-          <ul className="related">
-            <li><a href="https://www.tn.gov.in">{t('Government of Tamil Nadu', 'தமிழ்நாடு அரசு')}</a></li>
-            <li><a href="https://chennaicorporation.gov.in">{t('Greater Chennai Corporation', 'பெருநகர சென்னை மாநகராட்சி')}</a></li>
-            <li><a href="https://chennai.nic.in">{t('Chennai District', 'சென்னை மாவட்டம்')}</a></li>
-            <li><a href="https://www.tnesevai.tn.gov.in">{t('e-Sevai services', 'இ-சேவை')}</a></li>
-            <li><a href="https://rtionline.tn.gov.in">{t('RTI information', 'தகவல் அறியும் உரிமை')}</a></li>
-          </ul>
         </div>
         <iframe className="map" title={t('Map of Ambattur', 'அம்பத்தூர் வரைபடம்')} src={MAP} loading="lazy" />
       </div></div>
