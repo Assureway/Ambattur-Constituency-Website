@@ -140,10 +140,9 @@ function AppBanner() {
       <div className="wrap app-in">
         <div>
           <h2>{t('Want to raise a complaint?', 'புகார் அளிக்க வேண்டுமா?')}</h2>
-          <p>{t('Download our app.', 'எங்கள் செயலியைப் பதிவிறக்குங்கள்.')}</p>
+          <p>{t('Download our app, Namma MLA.', 'எங்கள் செயலியான “நம்ம MLA”-வைப் பதிவிறக்குங்கள்.')}</p>
         </div>
-        {/* Replace #app with the real app link */}
-        <a className="get" href="#app"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 4v16M8.5 13.5 16 21l7.5-7.5M5 27.5h22" /></svg><span>{t('Download', 'பதிவிறக்குக')}</span></a>
+        <a className="get" href="https://play.google.com/store/apps/details?id=com.engaarea.app" target="_blank" rel="noopener" aria-label={t('Download Namma MLA on Google Play', 'Google Play-யில் நம்ம MLA-வைப் பதிவிறக்குக')}><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 4v16M8.5 13.5 16 21l7.5-7.5M5 27.5h22" /></svg><span>{t('Download', 'பதிவிறக்குக')}</span></a>
       </div>
     </section>
   );
