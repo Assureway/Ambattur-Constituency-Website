@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../lib/app.jsx';
-import { kinds } from '../data/content.js';
+import { kinds, upcoming } from '../data/content.js';
 import NoticeCard from '../components/NoticeCard.jsx';
 import Photo from '../components/Photo.jsx';
 import { Arrow, usePlay } from '../components/Common.jsx';
@@ -58,21 +58,43 @@ function Announcements() {
 function Initiatives() {
   const { t, i, initiatives } = useApp();
   const [open, setOpen] = useState(initiatives.find(x => x.open)?.id);
+  const [soon, setSoon] = useState(false);
+  const [soonOpen, setSoonOpen] = useState(upcoming[0].id);
+  const toggle = () => { setSoon(!soon); setTimeout(() => document.getElementById('initiatives')?.scrollIntoView(), 0); };
   return (
     <section className="section initiatives" id="initiatives">
       <div className="wrap">
-        <div className="init-head"><h2>{t('Our initiatives', 'நமது முன்னெடுப்புகள்')}</h2><p>{t('Work under way for a cleaner, safer and more livable Ambattur.', 'தூய்மையான, பாதுகாப்பான, வாழ்வதற்கு ஏற்ற அம்பத்தூருக்காக.')}</p></div>
-        <ul className="inits">
-          {initiatives.map(x => (
-            <li key={x.id} className={open === x.id ? 'open' : undefined} onPointerEnter={e => e.pointerType === 'mouse' && setOpen(x.id)}>
-              <img src={x.image} alt="" loading="lazy" />
-              <h3>{x.title[i]}</h3>
-              {/* The whole strip is the link; a first tap on a phone opens the strip, a second tap opens the page */}
-              <Link className="init-link" to={'/initiatives/' + x.id} aria-label={x.title[i]} onFocus={() => setOpen(x.id)}
-                onClick={e => { if (open !== x.id) { e.preventDefault(); setOpen(x.id); } }} />
-            </li>
-          ))}
-        </ul>
+        <div className="init-head">
+          <div>
+            {soon
+              ? <><h2>{t('Upcoming initiatives', 'வரவிருக்கும் முன்னெடுப்புகள்')}</h2><p>{t('Six initiatives. One vision. For a smarter, safer and more digitally empowered Ambattur.', 'ஆறு முன்னெடுப்புகள். ஒரே இலக்கு. மேலும் புத்திசாலித்தனமான, பாதுகாப்பான, டிஜிட்டல் வலிமை பெற்ற அம்பத்தூருக்காக.')}</p></>
+              : <><h2>{t('Our initiatives', 'நமது முன்னெடுப்புகள்')}</h2><p>{t('Work under way for a cleaner, safer and more livable Ambattur.', 'தூய்மையான, பாதுகாப்பான, வாழ்வதற்கு ஏற்ற அம்பத்தூருக்காக.')}</p></>}
+          </div>
+          <button className="link-btn" onClick={toggle}>{soon ? t('Our initiatives', 'நமது முன்னெடுப்புகள்') : t('Upcoming initiatives', 'வரவிருக்கும் முன்னெடுப்புகள்')}</button>
+        </div>
+        {soon ? (
+          <ul className="inits soon">
+            {upcoming.map((x, n) => (
+              <li key={x.id} className={soonOpen === x.id ? 'open' : undefined} onPointerEnter={e => e.pointerType === 'mouse' && setSoonOpen(x.id)} onClick={() => setSoonOpen(x.id)}>
+                <span className="num" aria-hidden="true">{String(n + 1).padStart(2, '0')}</span>
+                <h3><button onFocus={() => setSoonOpen(x.id)}>{x.title[i]}</button></h3>
+                <p className="value">{x.value[i]}</p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <ul className="inits">
+            {initiatives.map(x => (
+              <li key={x.id} className={open === x.id ? 'open' : undefined} onPointerEnter={e => e.pointerType === 'mouse' && setOpen(x.id)}>
+                <img src={x.image} alt="" loading="lazy" />
+                <h3>{x.title[i]}</h3>
+                {/* The whole strip is the link; a first tap on a phone opens the strip, a second tap opens the page */}
+                <Link className="init-link" to={'/initiatives/' + x.id} aria-label={x.title[i]} onFocus={() => setOpen(x.id)}
+                  onClick={e => { if (open !== x.id) { e.preventDefault(); setOpen(x.id); } }} />
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );
