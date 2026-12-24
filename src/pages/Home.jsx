@@ -6,7 +6,7 @@ import NoticeCard from '../components/NoticeCard.jsx';
 import Photo from '../components/Photo.jsx';
 import { Arrow, usePlay } from '../components/Common.jsx';
 
-const HOME_NOTICES = 2, HOME_VIDEOS = 5;
+const HOME_NOTICES = 3, HOME_VIDEOS = 5;
 const SLIDES = ['/assets/photo-junction.jpg', '/assets/photo-lake.jpg', '/assets/photo-road.jpg'];
 
 const num = n => n.toLocaleString('en-IN');

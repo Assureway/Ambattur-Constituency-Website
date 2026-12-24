@@ -84,3 +84,9 @@ html[lang=ta] .detail-sub{font-size:clamp(1.25rem,1.8vw,1.55rem)}
   .figures>div{padding:1rem;gap:.4rem}
   .figures .done{order:1;grid-column:1/-1;border-left:0;border-top:1px solid #ffffff38}
 }
+
+/* Home announcements: three per row on wide screens */
+@media (min-width:62rem){#announcements .notices{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Home announcements: use more of the screen width */
+@media (min-width:62rem){#announcements .wrap{padding-inline:clamp(1rem,1.5vw,1.75rem)}}
