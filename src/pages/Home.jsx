@@ -1,13 +1,27 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../lib/app.jsx';
-import { kinds, upcoming } from '../data/content.js';
+import { kinds, stats, upcoming } from '../data/content.js';
 import NoticeCard from '../components/NoticeCard.jsx';
 import Photo from '../components/Photo.jsx';
 import { Arrow, usePlay } from '../components/Common.jsx';
 
 const HOME_NOTICES = 2, HOME_VIDEOS = 5;
 const SLIDES = ['/assets/photo-junction.jpg', '/assets/photo-lake.jpg', '/assets/photo-road.jpg'];
+
+const num = n => n.toLocaleString('en-IN');
+
+function Figures() {
+  const { t } = useApp();
+  const pct = Math.round(stats.resolved / stats.registered * 100) + '%';
+  return (
+    <dl className="figures">
+      <div><dt>{t('Complaints registered', 'பதிவான புகார்கள்')}</dt><dd>{num(stats.registered)}</dd></div>
+      <div className="done"><dt>{t('Complaints resolved', 'தீர்க்கப்பட்ட புகார்கள்')}</dt><dd>{num(stats.resolved)} <i>{pct}</i></dd><dd className="track" aria-hidden="true"><i style={{ width: pct }}></i></dd></div>
+      <div><dt>{t('Events in the last 12 months', 'கடந்த 12 மாத நிகழ்வுகள்')}</dt><dd>{num(stats.events)}</dd></div>
+    </dl>
+  );
+}
 
 function Hero() {
   const { t } = useApp();
@@ -29,6 +43,7 @@ function Hero() {
             <a className="btn quiet" href="#watch">{t('Watch speeches', 'உரைகளைக் காண்க')}</a>
           </div>
         </div>
+        <Figures />
       </div>
     </section>
   );

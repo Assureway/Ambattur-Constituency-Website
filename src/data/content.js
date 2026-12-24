@@ -1,6 +1,9 @@
 // Local content. Used when Supabase is not configured, and as the fallback if it cannot be reached.
 // Every text is [English, Tamil]. Newest first.
 
+// Figures in the welcome banner (sample numbers). The percentage is worked out from these.
+export const stats = { registered: 2842, resolved: 2387, events: 157 };
+
 export const announcements = [
   { id: 'road-improvement', type: 'infra', date: '2026-12-18', image: '/assets/photo-road.jpg', focus: '50% 62%', title: ['Road improvement works in Ambattur', 'அம்பத்தூரில் சாலை மேம்பாட்டுப் பணிகள்'], text: ['New road laying and upgrades are to begin in key areas across the constituency.', 'தொகுதியின் முக்கியப் பகுதிகளில் புதிய சாலை அமைத்தல், மேம்படுத்தல் பணிகள் தொடங்குகின்றன.'] },
   { id: 'drinking-water', type: 'util', date: '2026-12-14', image: '/assets/photo-water.jpg', focus: '50% 50%', title: ['Better drinking water supply', 'மேம்படுத்தப்பட்ட குடிநீர் விநியோகம்'], text: ['More supply and pipeline improvements are planned for the Ambattur zones.', 'அம்பத்தூர் பகுதிகளில் குடிநீர் விநியோகமும் குழாய் இணைப்புகளும் மேம்படுத்தப்படுகின்றன.'] },
