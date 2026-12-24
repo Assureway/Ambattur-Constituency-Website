@@ -19,3 +19,12 @@ Home, All announcements, announcement page, All videos, video page, seven initia
 
 ## Still to do before launch
 Real office address, phone, email and map position; initiative aim and progress text; video links; photo credits for CC BY / CC BY-SA images; Tamil text review; app download link.
+
+## Image credits (upcoming initiatives, Wikimedia Commons)
+CC BY and CC BY-SA images must be credited on the site or replaced before launch.
+- `web-ai-training.jpg`: Suhasrajmmm, CC BY-SA 4.0 (File:Abhyudaya KKSS - Journalism as a career - Students counselling at Abhyudaya 1.jpg)
+- `web-facial-recognition.jpg`: Syced, CC0 (File:Security camera around Ebisu Garden Place.jpg)
+- `web-drone-response.jpg`: Belgian police drone, 21 July 2016, CC0 (File:Fête nationale belge à Bruxelles le 21 juillet 2016 - Drone de la police belge - Drone of the belgian police 03.jpg)
+- `web-public-safety-monitoring.jpg`: Mark Yeomans, CC BY-SA 4.0 (File:CCTV control room monitor wall.jpg)
+- `web-ai-learning.jpg`: Nayakyashraj, CC BY-SA 4.0 (File:Students at a school in Bangalore, India learning to code on Progate.jpg)
+- `web-women-safety.jpg`: John Hill, CC BY-SA 3.0 (File:Police Women, Chennai, India.jpg)
