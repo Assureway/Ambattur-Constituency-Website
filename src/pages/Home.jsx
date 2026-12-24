@@ -37,7 +37,7 @@ function Hero() {
 function Announcements() {
   const { t, announcements } = useApp();
   const [cat, setCat] = useState('all');
-  const tabs = [['all', 'All', 'அனைத்தும்'], ['infra', 'Infrastructure', 'உள்கட்டமைப்பு'], ['util', 'Public utilities', 'பொதுப் பயன்பாடு'], ['health', 'Health', 'சுகாதாரம்']];
+  const tabs = [['all', 'All', 'அனைத்தும்'], ['infra', 'Infrastructure', 'உள்கட்டமைப்பு'], ['util', 'Public utilities', 'பொதுப் பயன்பாடு'], ['health', 'Health', 'சுகாதாரம்'], ['education', 'Education', 'கல்வி'], ['community', 'Community', 'சமூகம்']];
   const list = announcements.filter(a => cat === 'all' || a.type === cat).slice(0, HOME_NOTICES);
   return (
     <section className="section" id="announcements">
