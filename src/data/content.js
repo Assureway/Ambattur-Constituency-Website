@@ -24,11 +24,11 @@ export const months = [
 // type: 'speech' or 'event'. Set url to a real video link (YouTube, or a file in Supabase Storage) to make it playable.
 // date and text are optional; the video page shows them when present.
 export const videos = [
-  { id: 'development-update', type: 'speech', title: ['Development update for Ambattur', 'அம்பத்தூர் வளர்ச்சி நிலவரம்'], url: '' },
-  { id: 'civic-services', type: 'speech', title: ['Civic services and future plans', 'குடிமைச் சேவைகளும் எதிர்காலத் திட்டங்களும்'], url: '' },
-  { id: 'cleanliness-drive', type: 'event', title: ['Ambattur mega cleanliness drive', 'அம்பத்தூர் மாபெரும் தூய்மைப் பணி'], url: '' },
-  { id: 'road-upgrade', type: 'event', title: ['Road upgrade works', 'சாலை மேம்பாட்டுப் பணிகள்'], url: '' },
-  { id: 'health-camp-video', type: 'event', title: ['Free health camp for residents', 'இலவச மருத்துவ முகாம்'], url: '' }
+  { id: 'development-update', image: '/assets/mla-balamurugan.jpg', type: 'speech', title: ['Development update for Ambattur', 'அம்பத்தூர் வளர்ச்சி நிலவரம்'], url: '' },
+  { id: 'civic-services', image: '/assets/mla-balamurugan.jpg', type: 'speech', title: ['Civic services and future plans', 'குடிமைச் சேவைகளும் எதிர்காலத் திட்டங்களும்'], url: '' },
+  { id: 'cleanliness-drive', image: '/assets/photo-lake.jpg', type: 'event', title: ['Ambattur mega cleanliness drive', 'அம்பத்தூர் மாபெரும் தூய்மைப் பணி'], url: '' },
+  { id: 'road-upgrade', image: '/assets/photo-relay.jpg', type: 'event', title: ['Road upgrade works', 'சாலை மேம்பாட்டுப் பணிகள்'], url: '' },
+  { id: 'health-camp-video', image: '/assets/photo-health.jpg', type: 'event', title: ['Free health camp for residents', 'இலவச மருத்துவ முகாம்'], url: '' }
 ];
 
 export const kinds = { speech: ['MLA speech', 'ச.ம.உ. உரை'], event: ['Event video', 'நிகழ்வுக் காணொளி'] };

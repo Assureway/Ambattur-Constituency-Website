@@ -17,6 +17,7 @@ create table videos (
   type text not null check (type in ('speech','event')),
   date date,
   url text,
+  image_url text,
   title_en text not null, title_ta text not null,
   text_en text, text_ta text,
   sort int default 0,

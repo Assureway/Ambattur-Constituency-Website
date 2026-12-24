@@ -56,3 +56,14 @@ html[lang=ta] .detail-sub{font-size:clamp(1.25rem,1.8vw,1.55rem)}
   .inits.soon li:first-child h3{font-size:1.2rem}
   .inits.soon .value,.inits.soon .open .value{display:block;left:16px;right:16px;bottom:14px;font-size:.95rem;animation:none}
 }
+
+/* All videos: a cover photo behind the play button */
+.thumb{position:relative;overflow:hidden}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#2b040a8c,#2b040a1a)}
+.thumb .play{position:relative;z-index:1;box-shadow:0 0 0 .3rem #ffffffcc}
+/* Speeches: the MLA's photo sits on the right, as on the home page player */
+.thumb.person{place-items:center start;padding-left:1.5rem}
+.thumb.person img{left:auto;right:0;width:46%;object-position:50% 10%}
+.thumb.person::after{display:none}
+.thumb.person .play{box-shadow:none}

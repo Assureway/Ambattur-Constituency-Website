@@ -18,7 +18,7 @@ export default function Videos() {
         <ul className="cards" id="cards">
           {videos.filter(v => f === 'all' || v.type === f).map(v => (
             <li key={v.id}><button data-type={v.type} onClick={() => play(v)}>
-              <span className="thumb"><span className="play" aria-hidden="true"></span></span>
+              <span className={'thumb' + (v.type === 'speech' ? ' person' : '')}>{v.image && <img src={v.image} alt="" loading="lazy" />}<span className="play" aria-hidden="true"></span></span>
               <b>{v.title[i]}</b><span className="kind">{kinds[v.type][i]}</span>
             </button></li>
           ))}

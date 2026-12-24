@@ -19,7 +19,7 @@ async function fromSupabase() {
   if (a.error || v.error || i.error) throw a.error || v.error || i.error;
   return {
     announcements: a.data.map(r => ({ id: r.slug, type: r.type, date: r.date, image: r.image_url, focus: r.focus, title: pair(r, 'title'), text: pair(r, 'text') })),
-    videos: v.data.map(r => ({ id: r.slug, type: r.type, date: r.date, url: r.url || '', title: pair(r, 'title'), text: r.text_en ? pair(r, 'text') : null })),
+    videos: v.data.map(r => ({ id: r.slug, image: r.image_url, type: r.type, date: r.date, url: r.url || '', title: pair(r, 'title'), text: r.text_en ? pair(r, 'text') : null })),
     initiatives: i.data.map((r, n) => ({ id: r.slug, image: r.image_url, open: n === 1, title: pair(r, 'title'), aim: pair(r, 'aim'), progress: pair(r, 'progress'), photos: r.photos?.length ? r.photos : [r.image_url] }))
   };
 }
