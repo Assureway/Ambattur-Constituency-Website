@@ -76,6 +76,7 @@ function Initiatives() {
           <ul className="inits soon">
             {upcoming.map((x, n) => (
               <li key={x.id} className={soonOpen === x.id ? 'open' : undefined} onPointerEnter={e => e.pointerType === 'mouse' && setSoonOpen(x.id)} onClick={() => setSoonOpen(x.id)}>
+                <img src={x.image} alt="" loading="lazy" />
                 <span className="num" aria-hidden="true">{String(n + 1).padStart(2, '0')}</span>
                 <h3><button onFocus={() => setSoonOpen(x.id)}>{x.title[i]}</button></h3>
                 <p className="value">{x.value[i]}</p>
