@@ -23,7 +23,7 @@ export default function InitiativeDetail() {
         <ul className="photos">{x.photos.map(p => <li key={p}><Photo src={p} alt="" loading="lazy" /></li>)}</ul>
       </article></div></div>
       <section className="section initiatives">
-        <img className="ribbons" src="/assets/ribbons.webp" alt="" loading="lazy" />
+        <Photo className="ribbons" size={1920} src="/assets/ribbons.webp" alt="" loading="lazy" />
         <div className="wrap">
           <Row key={id} as="ul" arrows={false} className="init-cards" head={<h2>{t('Other initiatives', 'பிற முன்னெடுப்புகள்')}</h2>}>
             {initiatives.filter(n => n !== x).map(n => <InitiativeCard key={n.id} tag={t('Live', 'நடப்பில்')} live title={n.title[i]} text={n.aim[i]} photos={n.photos} to={'/initiatives/' + n.id} />)}

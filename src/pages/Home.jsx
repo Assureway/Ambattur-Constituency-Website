@@ -9,7 +9,8 @@ import Row from '../components/Row.jsx';
 import VideoCard from '../components/VideoCard.jsx';
 import SchemeMap from '../components/SchemeMap.jsx';
 import { Arrow, useLines, words } from '../components/Common.jsx';
-import { media } from '../lib/media.js';
+import Photo from '../components/Photo.jsx';
+import { bannerPhoto } from '../lib/media.js';
 import { useTurns } from '../lib/turns.js';
 
 // The newest posts on the home page: four at a time on a computer, the rest with the arrows
@@ -108,7 +109,7 @@ function Hero() {
       <div className="slides" aria-hidden="true">{slides.map((s, k) => (
         <div key={k} className={'slide' + (s.tall ? ' tall' : '') + (s.zoom ? ' zoom' : '') + (k === on ? ' on' : k === out ? ' out' : '')}>
           {/* Each photo is fetched one turn before it is needed, and dropped after it has left */}
-          {state[k] !== 'bad' && (k === on || k === out || k === next) && media('') && <img src={media('main section/' + s.file)} alt=""
+          {state[k] !== 'bad' && (k === on || k === out || k === next) && <img {...bannerPhoto(s.file)} alt=""
             onLoad={e => e.target.decode().then(() => mark(k, 'ok'), () => mark(k, 'bad'))} onError={() => mark(k, 'bad')} />}
         </div>))}</div>
       <div className="wrap hero-in">
@@ -146,7 +147,7 @@ function Initiatives() {
   const [cards, at] = useTurns(initiatives.map(x => x.photos.length), CARD_PHOTO_MS);
   return (
     <section className="section initiatives" id="initiatives">
-      <img className="ribbons" src="/assets/ribbons.webp" alt="" loading="lazy" />
+      <Photo className="ribbons" size={1920} src="/assets/ribbons.webp" alt="" loading="lazy" />
       <div className="wrap">
         <Row as="ul" keep="live" arrows={false} inner={cards} className="init-cards" head={<><h2>{t('Our initiatives', 'நமது முன்னெடுப்புகள்')}</h2></>}>
           {initiatives.map((x, c) => <InitiativeCard key={x.id} tag={t('Live', 'நடப்பில்')} live at={at[c]} title={x.title[i]} text={x.aim[i]} photos={x.photos} to={'/initiatives/' + x.id} />)}

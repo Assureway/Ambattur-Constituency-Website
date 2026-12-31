@@ -1,3 +1,4 @@
+import Photo from '../components/Photo.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../lib/app.jsx';
@@ -25,7 +26,7 @@ function About() {
   return (
     <>
       <div className="course">
-        <img src={p.photo} alt="" />
+        <Photo src={p.photo} alt="" />
         <div>
           <span className="course-tag">{p.project[i]}</span>
           <p className="course-lead">{p.intro[i]}</p>

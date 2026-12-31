@@ -14,7 +14,7 @@ export const socials = [
 // The Namma MLA app
 export const APP_URL = 'https://play.google.com/store/apps/details?id=com.engaarea.app';
 
-// Welcome banner photos: files in the Supabase bucket "media", folder "main section".
+// Welcome banner photos: in Cloudinary, folder "ambattur/banner" (see lib/media.js).
 // tall: an upright photo. zoom: enlarges a photo to hide a white border.
 const people = [
   { file: 'WhatsApp Image 2026-12-27 at 17.35.25.jpeg' },
@@ -79,10 +79,10 @@ export const kinds = { speech: ['Interview', 'நேர்காணல்'], eve
 const soon = ['Work is under way. Detailed progress will be added here by the MLA\'s office.', 'பணிகள் நடைபெற்று வருகின்றன. விரிவான முன்னேற்றத் தகவல்களை ச.ம.உ. அலுவலகம் இங்கே சேர்க்கும்.'];
 export const initiatives = [
   { id: 'free-food', image: '/assets/food-distribution-1.jpg', title: ['Free food distribution', 'இலவச உணவு விநியோகம்'], aim: ['To make sure nobody in the constituency goes hungry.', 'தொகுதியில் யாரும் பசியோடு இருக்கக் கூடாது என்பதை உறுதி செய்வது.'], progress: soon, photos: ['/assets/food-distribution-1.jpg', '/assets/food-distribution-2.jpg', '/assets/food-distribution-3.jpg', '/assets/food-distribution-4.jpg', '/assets/food-distribution-5.jpg', '/assets/food-distribution-6.jpg', '/assets/food-distribution-7.jpg'] },
-  { id: 'free-tuition', image: '/assets/tuition-centre-1.jpg', title: ['Free education tuition centres', 'இலவசக் கல்வித் தனிப்பயிற்சி மையங்கள்'], aim: ['To offer free evening classes and study material for school students.', 'பள்ளி மாணவர்களுக்கு இலவச மாலை நேர வகுப்புகளையும் பாடக் கையேடுகளையும் வழங்குவது.'], progress: soon, photos: ['/assets/tuition-centre-1.jpg'] },
-  { id: 'weekend-bread-milk-egg', image: '/assets/bread-milk-egg-1.jpg', title: ['Weekend bread, milk and egg scheme', 'வார இறுதி ரொட்டி, பால், முட்டை திட்டம்'], aim: ['To give out bread, milk and eggs every weekend.', 'ஒவ்வொரு வார இறுதியிலும் ரொட்டி, பால், முட்டை வழங்குவது.'], progress: soon, photos: ['/assets/bread-milk-egg-1.jpg', '/assets/bread-milk-egg-2.jpg', '/assets/bread-milk-egg-3.jpg'] },
+  { id: 'free-tuition', image: '/assets/tuition-centre-1.jpg', title: ['Free education tuition centres', 'இலவசக் கல்வித் தனிப்பயிற்சி மையங்கள்'], aim: ['To offer free evening classes and study material for school students.', 'பள்ளி மாணவர்களுக்கு இலவச மாலை நேர வகுப்புகளையும் பாடக் கையேடுகளையும் வழங்குவது.'], progress: soon, photos: ['/assets/tuition-centre-1.jpg', '/assets/tuition-centre-2.jpg', '/assets/tuition-centre-3.jpg', '/assets/tuition-centre-4.jpg', '/assets/tuition-centre-5.jpg', '/assets/tuition-centre-6.jpg'] },
+  { id: 'weekend-bread-milk-egg', image: '/assets/bread-milk-egg-1.jpg', title: ['Weekend bread, milk and egg scheme', 'வார இறுதி ரொட்டி, பால், முட்டை திட்டம்'], aim: ['To give out bread, milk and eggs every weekend.', 'ஒவ்வொரு வார இறுதியிலும் ரொட்டி, பால், முட்டை வழங்குவது.'], progress: soon, photos: ['/assets/bread-milk-egg-1.jpg', '/assets/bread-milk-egg-2.jpg', '/assets/bread-milk-egg-3.jpg', '/assets/bread-milk-egg-4.jpg'] },
   { id: 'blood-donation', image: '/assets/photo-blood.jpg', title: ['Blood donation camp', 'இரத்த தான முகாம்'], aim: ['To keep a steady supply of donated blood available for patients in and around Ambattur.', 'அம்பத்தூர் மற்றும் அதன் சுற்றுப்பகுதி நோயாளிகளுக்குத் தேவையான இரத்தம் தொடர்ந்து கிடைக்கச் செய்வது.'], progress: soon, photos: ['/assets/photo-blood.jpg'] },
-  { id: 'medical-camp', image: '/assets/Community-Health-Camp-Chennai-scaled.webp', title: ['Medical camp', 'மருத்துவ முகாம்'], aim: ['To bring free check-ups, screening and health awareness close to residents.', 'இலவசப் பரிசோதனை, நோய்த் தடுப்புப் பரிசோதனை, சுகாதார விழிப்புணர்வை மக்களுக்கு அருகில் கொண்டு செல்வது.'], progress: soon, photos: ['/assets/Community-Health-Camp-Chennai-scaled.webp'] }
+  { id: 'medical-camp', image: '/assets/medical-camp-1.jpg', title: ['Medical camp', 'மருத்துவ முகாம்'], aim: ['To bring free check-ups, screening and health awareness close to residents.', 'இலவசப் பரிசோதனை, நோய்த் தடுப்புப் பரிசோதனை, சுகாதார விழிப்புணர்வை மக்களுக்கு அருகில் கொண்டு செல்வது.'], progress: soon, photos: ['/assets/medical-camp-1.jpg', '/assets/medical-camp-2.jpg', '/assets/medical-camp-3.jpg', '/assets/medical-camp-4.jpg', '/assets/medical-camp-5.jpg', '/assets/medical-camp-6.jpg', '/assets/medical-camp-7.jpg', '/assets/medical-camp-8.jpg'] }
 ];
 
 // Not shown on the site. Move a line into `initiatives` above to bring it back.

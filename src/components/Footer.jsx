@@ -6,7 +6,7 @@ import { useLines, words } from './Common.jsx';
 export default function Footer() {
   const { t, i } = useApp();
   const name = t('Ambattur Constituency', 'அம்பத்தூர் தொகுதி');
-  const tbc = !office.confirmed && t(' (to be confirmed)', ' (உறுதிசெய்யப்பட வேண்டும்)');
+  const tbc = !office.emailConfirmed && t(' (to be confirmed)', ' (உறுதிசெய்யப்பட வேண்டும்)');
   const foot = useRef(), title = useLines([name]);
   // The name rises when the footer first comes into view (see "Footer" in design.css)
   const [seen, setSeen] = useState(false);
@@ -33,7 +33,7 @@ export default function Footer() {
           <dl>
             <dt>{t('Address', 'முகவரி')}</dt><dd>{office.address[i]}</dd>
             <dt>{t('Hours', 'நேரம்')}</dt><dd>{office.hours[i]}</dd>
-            <dt>{t('Phone and email', 'தொலைபேசி, மின்னஞ்சல்')}{tbc}</dt><dd><a href={tel(office.phone)}>{office.phone}</a><br /><a href={'mailto:' + office.email}>{office.email}</a></dd>
+            <dt>{t('Phone and email', 'தொலைபேசி, மின்னஞ்சல்')}</dt><dd><a href={tel(office.phone)}>{office.phone}</a><br /><a href={'mailto:' + office.email}>{office.email}</a>{tbc}</dd>
           </dl>
         </div>
         <nav aria-label="Government services">

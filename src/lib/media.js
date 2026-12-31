@@ -1,9 +1,20 @@
-// Site photos are kept in the public Supabase bucket "media", folder "site", under the same file names as in public/assets.
-const base = import.meta.env.VITE_SUPABASE_URL;
-// '/assets/x.jpg' -> its address in Supabase; null for anything else (drawings, full links, Supabase not configured)
-export const stored = src => {
-  const name = base && /^\/assets\/([^/]+\.(?:jpe?g|png|webp))$/.exec(src || '')?.[1];
-  return name ? `${base}/storage/v1/object/public/media/site/${encodeURIComponent(name)}` : null;
+// All public photos are in Cloudinary: "ambattur/site" (cards and pages), "ambattur/banner" (welcome banner) and "ambattur/instagram".
+// The cloud name is public. The API key and secret are not: they are only in .env and in the Supabase function's secrets.
+const base = 'https://res.cloudinary.com/lgymw1rk/image/upload/';
+
+// 'photo 1 (2).jpeg' -> 'photo-1-2', the name a photo has in Cloudinary
+const id = file => file.replace(/\.[^.]+$/, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
+
+// Cloudinary makes each size once, in the best format for the browser, and never larger than the original
+export const cloud = (path, width) => `${base}c_limit,w_${width}/f_auto/q_auto/${path}`;
+const set = (path, widths) => ({ src: cloud(path, widths[1]), srcSet: widths.map(w => `${cloud(path, w)} ${w}w`).join(', ') });
+
+// '/assets/x.jpg' in the data files means the photo x in "ambattur/site"; null for anything else, such as a full link.
+// width: one fixed size, for small pictures
+export const sitePhoto = (src, width) => {
+  const file = /^\/assets\/([^/]+)$/.exec(src || '')?.[1];
+  if (!file) return null;
+  const path = 'ambattur/site/' + id(file);
+  return width ? { src: cloud(path, width) } : { ...set(path, [480, 960, 1440]), sizes: '(max-width:60rem) 92vw, 640px' };
 };
-// Address of any file in the "media" bucket, e.g. media('main section/photo 1.jpeg'); null when Supabase is not configured
-export const media = path => base ? `${base}/storage/v1/object/public/media/${path.split('/').map(encodeURIComponent).join('/')}` : null;
+export const bannerPhoto = file => ({ ...set('ambattur/banner/' + id(file), [828, 1280, 1920]), sizes: '100vw' });

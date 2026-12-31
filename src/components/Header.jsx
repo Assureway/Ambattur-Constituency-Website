@@ -30,7 +30,7 @@ export default function Header() {
     <header className={'site' + (home ? ' home' : '') + (stuck ? ' stuck' : '')}>
       <div className="top">
         <Link className="who" to="/" aria-label={t('G. Balamurugan, MLA, Ambattur. Home', 'ஜி. பாலமுருகன், அம்பத்தூர் சட்டமன்ற உறுப்பினர். முகப்பு')}>
-          <span className="face"><Photo src="/assets/nav-mla-balamurugan.jpg" alt="" /></span>
+          <span className="face"><Photo size={160} src="/assets/nav-mla-balamurugan.jpg" alt="" /></span>
           <span className="name"><b>{t('G. Balamurugan', 'ஜி. பாலமுருகன்')}</b><small>{t('MLA . Ambattur', 'ச.ம.உ . அம்பத்தூர்')}</small></span>
         </Link>
         <div className={'pill' + (open ? ' open' : '')} id="menu">
@@ -51,7 +51,7 @@ export default function Header() {
           <LangSwitch />
           <button className="burger" aria-expanded={open} aria-controls="menu" aria-label={t('Menu', 'பட்டி')} onClick={() => setOpen(!open)}><svg aria-hidden="true" viewBox="0 0 24 24"><path d={open ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16'} /></svg></button>
         </div>
-        <span className="face cm"><Photo src="/assets/nav-cm-vijay.jpg" alt={t('Chief Minister Vijay', 'முதலமைச்சர் விஜய்')} /></span>
+        <span className="face cm"><Photo size={160} src="/assets/nav-cm-vijay.jpg" alt={t('Chief Minister Vijay', 'முதலமைச்சர் விஜய்')} /></span>
       </div>
     </header>
   );

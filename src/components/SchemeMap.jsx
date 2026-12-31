@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../lib/app.jsx';
+import { sitePhoto } from '../lib/media.js';
 import { outline, residents } from '../data/map.js';
 
 const W = 520, H = 400, ZOOM = 1.75;
@@ -8,7 +9,7 @@ const PERSON_MS = 5400, ALL_MS = 6000, LEAVE_MS = 350;
 const ALL = residents.length;
 
 // AI-made portraits of invented people, not residents
-const Face = ({ who }) => <img src={`/assets/person-${who}.jpg`} alt="" width="256" height="256" draggable="false" />;
+const Face = ({ who }) => <img src={sitePhoto(`/assets/person-${who}.jpg`, 256).src} alt="" width="256" height="256" draggable="false" />;
 const near = ([x, y]) => `translate(${(SPOT[0] - ZOOM * x / W) * 100}%, ${(SPOT[1] - ZOOM * y / H) * 100}%) scale(${ZOOM})`;
 const at = ([x, y]) => ({ left: x / W * 100 + '%', top: y / H * 100 + '%' });
 

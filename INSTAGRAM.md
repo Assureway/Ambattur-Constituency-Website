@@ -40,7 +40,7 @@ If the token stops working, the website keeps showing the last saved posts, but 
        npx supabase login
        npx supabase functions deploy sync-instagram --remote=YOUR-REF --use-api
 
-4. In the dashboard, under Edge Functions, Secrets, add `IG_USER_ID`, `META_ACCESS_TOKEN` and `CRON_SECRET`.
+4. In the dashboard, under Edge Functions, Secrets, add `IG_USER_ID`, `META_ACCESS_TOKEN`, `CRON_SECRET`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_SECRET_KEY` (the photos are kept in Cloudinary).
 5. Open `supabase/instagram.sql`, replace the two values marked CHANGE in the SQL editor (not in the saved file), and run it.
 6. Posts appear within 30 minutes. If not, look at Edge Functions, sync-instagram, Logs.
 

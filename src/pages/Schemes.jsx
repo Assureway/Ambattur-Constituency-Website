@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useApp } from '../lib/app.jsx';
 import { Arrow, PageHead } from '../components/Common.jsx';
-import { SAMPLE, ages, fits, people, schemes, situations, situationsFor } from '../data/schemes.js';
+import { ages, fits, link, own, people, schemes, situations, situationsFor } from '../data/schemes.js';
 import { canListen, hear, hush, say } from '../lib/speech.js';
 import { ageFrom, isFrom, saysNone, whoFrom } from '../lib/understand.js';
 
@@ -88,9 +88,9 @@ function VoiceGuide({ start }) {
   );
 }
 
-const SampleNote = () => {
+const EveryScheme = () => {
   const { t } = useApp();
-  return SAMPLE && <p className="preview"><b>{t('Sample list.', 'மாதிரிப் பட்டியல்.')}</b> {t('These schemes are shown to try out the page and are still being checked. Confirm the amount and rules on the official website before you apply.', 'பக்கத்தைச் சோதிக்கவே இத்திட்டங்கள் காட்டப்படுகின்றன; இன்னும் சரிபார்க்கப்படுகின்றன. விண்ணப்பிக்கும் முன் தொகையையும் விதிகளையும் அதிகாரப்பூர்வ இணையதளத்தில் உறுதிசெய்யவும்.')}</p>;
+  return <p className="every"><Link to="/schemes/all">{t('Or see every scheme', 'அல்லது அனைத்துத் திட்டங்களையும் காண்க')}<Arrow /></Link></p>;
 };
 
 export function Schemes() {
@@ -109,8 +109,8 @@ export function Schemes() {
           </ul>
           <div className="start-actions">
             <Link className="find" to="/schemes/find">{t('Find my schemes', 'என் திட்டங்களைக் கண்டறி')}<Arrow /></Link>
-            <Link className="plain-link" to="/schemes/all">{t('See all schemes', 'அனைத்துத் திட்டங்களையும் காண்க')}</Link>
           </div>
+          <EveryScheme />
         </div>
         <VoiceGuide start={EMPTY} />
       </div></div>
@@ -151,6 +151,7 @@ export function FindSchemes() {
           {step > 0 && <button type="button" className="plain-link" onClick={() => go(step - 1, { ...a, is })}>{t('Previous question', 'முந்தைய கேள்வி')}</button>}
           {step === 2 && <button type="button" className="find" onClick={() => nav('/schemes/results', { state: { a: { ...a, is } } })}>{t('Show my schemes', 'என் திட்டங்களைக் காட்டு')}<Arrow /></button>}
         </div>
+        <EveryScheme />
         <VoiceGuide key={step} start={{ ...a, who: step > 0 ? a.who : '', age: step > 1 ? a.age : '', is: step > 1 ? is : [] }} />
       </div></div>
     </>
@@ -160,21 +161,27 @@ export function FindSchemes() {
 function Card({ s, open }) {
   const { t, i } = useApp();
   return (
-    <details className="scheme" open={open}>
-      <summary><span className="kind-icon"><Icon name={s.kind} /></span><span><b>{s.name[i]}</b><span className="gives">{s.gives[i]}</span></span><Icon name="down" /></summary>
-      <div className="scheme-body">
-        <p>{s.text[i]}</p>
-        <h4>{t('Papers to keep ready', 'தயாராக வைக்க வேண்டிய ஆவணங்கள்')}</h4>
-        <ul>{s.papers.map(p => <li key={p[0]}>{p[i]}</li>)}</ul>
-        <a href={s.url} target="_blank" rel="noopener">{t('Open the official website', 'அதிகாரப்பூர்வ இணையதளத்தைத் திற')}<span className="unseen"> {s.name[i]}</span></a>
-      </div>
-    </details>
+    <div className="scheme">
+      <details open={open}>
+        <summary><span className="kind-icon"><Icon name={s.kind} /></span><span><b>{s.name[i]}</b><span className="gives">{s.gives[i]}</span></span><Icon name="down" /></summary>
+        <div className="scheme-body">
+          <p>{s.text[i]}</p>
+          <h4>{t('Papers to keep ready', 'தயாராக வைக்க வேண்டிய ஆவணங்கள்')}</h4>
+          <ul>{s.papers.map(p => <li key={p[0]}>{p[i]}</li>)}</ul>
+        </div>
+      </details>
+      {/* Always in view, also while the card is closed */}
+      <p className="scheme-links">
+        <a className="check" href={link(s)} target="_blank" rel="noopener">{s.my ? t('Check details on myScheme', 'myScheme இல் விவரங்களைக் காண்க') : t('Open the official website', 'அதிகாரப்பூர்வ இணையதளத்தைத் திற')}<span className="unseen"> {s.name[i]}</span></a>
+        {own(s) && <a href={own(s)} target="_blank" rel="noopener">{t('Department website', 'துறையின் இணையதளம்')}<span className="unseen"> {s.name[i]}</span></a>}
+      </p>
+    </div>
   );
 }
 
 function Lists({ found, everyone, share }) {
   const { t, i } = useApp();
-  const text = [t('Government schemes to check (Ambattur constituency website)', 'பார்க்க வேண்டிய அரசுத் திட்டங்கள் (அம்பத்தூர் தொகுதி இணையதளம்)'), ...(SAMPLE ? [t('Sample list: confirm on the official websites.', 'மாதிரிப் பட்டியல்: அதிகாரப்பூர்வ இணையதளங்களில் உறுதிசெய்யவும்.')] : []), '', ...[...found, ...everyone].map(s => `• ${s.name[i]}: ${s.gives[i]}\n${s.url}`)].join('\n');
+  const text = [t('Government schemes to check (Ambattur constituency website)', 'பார்க்க வேண்டிய அரசுத் திட்டங்கள் (அம்பத்தூர் தொகுதி இணையதளம்)'), '', ...[...found, ...everyone].map(s => `• ${s.name[i]}: ${s.gives[i]}\n${link(s)}`)].join('\n');
   return (
     <>
       {found.length > 0 && <section><h3>{share ? t('Matched to your answers', 'உங்கள் பதில்களுக்குப் பொருந்துபவை') : t('For particular people', 'குறிப்பிட்ட பிரிவினருக்கு')}</h3>{found.map((s, n) => <Card key={s.id} s={s} open={share && !n} />)}</section>}
@@ -183,7 +190,7 @@ function Lists({ found, everyone, share }) {
         {share && <a className="find" href={'https://wa.me/?text=' + encodeURIComponent(text)} target="_blank" rel="noopener">{t('Send this list on WhatsApp', 'பட்டியலை WhatsApp இல் அனுப்பு')}</a>}
         <Link className="plain-link" to="/schemes/find">{share ? t('Check for someone else', 'வேறொருவருக்குப் பார்க்க') : t('Find my schemes', 'என் திட்டங்களைக் கண்டறி')}</Link>
       </div>
-      <p className="fine">{t('The final decision on who qualifies is made by the department that runs each scheme. You can also search all schemes on ', 'தகுதி குறித்த இறுதி முடிவு அந்தந்தத் துறையுடையது. அனைத்துத் திட்டங்களையும் இங்கே தேடலாம்: ')}<a href="https://www.myscheme.gov.in" target="_blank" rel="noopener">myScheme</a>{t(', the Government of India website.', ' (இந்திய அரசு இணையதளம்).')}</p>
+      <p className="fine">{t('Check the current benefits and rules on the official website before you apply. The final decision on who qualifies is made by the department that runs each scheme. You can also search all schemes on ', 'விண்ணப்பிக்கும் முன் தற்போதைய பயன்களையும் விதிகளையும் அதிகாரப்பூர்வ இணையதளத்தில் பார்க்கவும். தகுதி குறித்த இறுதி முடிவு அந்தந்தத் துறையுடையது. அனைத்துத் திட்டங்களையும் இங்கே தேடலாம்: ')}<a href="https://www.myscheme.gov.in" target="_blank" rel="noopener">myScheme</a>{t(', the Government of India website.', ' (இந்திய அரசு இணையதளம்).')}</p>
     </>
   );
 }
@@ -203,7 +210,6 @@ export function SchemeResults() {
       <div className="library schemes"><div className="wrap narrow">
         <h2>{head}</h2>
         <p className="answers">{[name(people, a.who), name(ages, a.age), ...a.is.map(x => name(situations, x))].map(x => <span key={x}>{x}</span>)}<Link className="plain-link" to="/schemes/find" state={{ a, step: 0 }}>{t('Change', 'மாற்று')}</Link></p>
-        <SampleNote />
         <Lists found={found} everyone={schemes.filter(s => s.all)} share />
       </div></div>
     </>
@@ -216,7 +222,6 @@ export function AllSchemes() {
     <>
       <PageHead title={t('All schemes', 'அனைத்துத் திட்டங்கள்')} parent="/schemes" />
       <div className="library schemes"><div className="wrap narrow">
-        <SampleNote />
         <Lists found={schemes.filter(s => !s.all)} everyone={schemes.filter(s => s.all)} />
       </div></div>
     </>

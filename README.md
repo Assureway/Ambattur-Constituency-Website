@@ -18,7 +18,8 @@ Training registration still needs its form (`src/pages/Soon.jsx`).
 - Banner figures (registered, resolved, events): `stats` at the top of `src/data/content.js`, always read from this file. The percentage is calculated.
 - With Supabase: run `supabase/schema.sql`, copy `.env.example` to `.env`, fill in the URL and anon key. The site then reads published rows only (read-only public access); if the database is empty or unreachable it falls back to the local content.
 - Official latest announcements can fill themselves from Instagram: see `INSTAGRAM.md`.
-- Photos and videos: upload to a public Storage bucket and paste the URL into `image_url`, `photos` or `url`.
+- Public photos are in Cloudinary (cloud `lgymw1rk`), folders `ambattur/site`, `ambattur/banner` and `ambattur/instagram`; `src/lib/media.js` makes the links. In the data files `/assets/name.jpg` means the photo `ambattur/site/name`. Complaint files and letters stay in the private Supabase bucket `complaints`.
+- For the Supabase tables, paste a full photo or video link into `image_url`, `photos` or `url`.
 
 ## Deploy (Render, static site)
 `render.yaml` is included (build `npm install && npm run build`, publish `dist`, all paths rewritten to `/index.html`). Add the two `VITE_SUPABASE_*` variables in the Render dashboard.

@@ -9,7 +9,7 @@ const Phone = () => <svg className="ico" aria-hidden="true" viewBox="0 0 24 24">
 
 export default function Contact() {
   const { t, i } = useApp();
-  const tbc = !office.confirmed && <small className="tbc">{t('to be confirmed', 'உறுதிசெய்யப்பட வேண்டும்')}</small>;
+  const tbc = !office.emailConfirmed && <small className="tbc">{t('to be confirmed', 'உறுதிசெய்யப்பட வேண்டும்')}</small>;
   return (
     <>
       <PageHead title={t('Contact', 'தொடர்பு')} />
@@ -18,7 +18,7 @@ export default function Contact() {
           <div>
             <dl className="facts">
               <dt>{t('MLA office, Ambattur', 'ச.ம.உ. அலுவலகம், அம்பத்தூர்')}</dt><dd>{office.address[i]}</dd>
-              <dt>{t('Phone', 'தொலைபேசி')} {tbc}</dt><dd><a href={tel(office.phone)}>{office.phone}</a></dd>
+              <dt>{t('Phone', 'தொலைபேசி')}</dt><dd><a href={tel(office.phone)}>{office.phone}</a></dd>
               <dt>{t('Email', 'மின்னஞ்சல்')} {tbc}</dt><dd><a href={'mailto:' + office.email}>{office.email}</a></dd>
               <dt>{t('Hours', 'நேரம்')}</dt><dd>{office.hours[i]}</dd>
             </dl>
