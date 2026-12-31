@@ -1,11 +1,23 @@
-# Render static site. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in the Render dashboard.
-services:
-  - type: web
-    name: ambattur-constituency
-    runtime: static
-    buildCommand: npm install && npm run build
-    staticPublishPath: dist
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
+# Render static site, inside the Render project "Digitalambattur-website".
+# The two Supabase values are set in Render, never in this file.
+projects:
+  - name: Digitalambattur-website
+    environments:
+      - name: Production
+        services:
+          - type: web
+            name: ambattur-constituency
+            runtime: static
+            repo: https://github.com/Assureway/Ambattur-Constituency-Website
+            branch: main
+            buildCommand: npm ci && npm run build
+            staticPublishPath: dist
+            envVars:
+              - key: VITE_SUPABASE_URL
+                sync: false
+              - key: VITE_SUPABASE_ANON_KEY
+                sync: false
+            routes:
+              - type: rewrite
+                source: /*
+                destination: /index.html
