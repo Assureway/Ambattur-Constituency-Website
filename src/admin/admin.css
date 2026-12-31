@@ -335,3 +335,10 @@
 
 /* The field box shows the focus ring, so the input inside needs no blue outline of its own */
 .ad-auth-field input:focus-visible{outline:none}
+
+/* Contact details */
+.ad-form.wide{max-width:60rem}.ad-h2gap{margin-top:2rem}
+.ad-group{border:1px solid var(--line);border-radius:.9rem;padding:1rem;margin:0 0 1rem;display:grid;gap:.7rem}
+.ad-two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.ad-rowbtns{display:flex;gap:.9rem}
+@media(max-width:640px){.ad-two{grid-template-columns:1fr}}

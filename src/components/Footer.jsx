@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../lib/app.jsx';
-import { office, tel } from '../data/contact.js';
+import { tel } from '../data/contact.js';
 import { useLines, words } from './Common.jsx';
 
 export default function Footer() {
-  const { t, i } = useApp();
+  const { t, i, office } = useApp();
   const name = t('Ambattur Constituency', 'அம்பத்தூர் தொகுதி');
   const foot = useRef(), title = useLines([name]);
   // The name rises when the footer first comes into view (see "Footer" in design.css)

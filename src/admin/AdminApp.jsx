@@ -5,6 +5,7 @@ import { supabase } from '../lib/supabase.js';
 import { pic, signIn, signOut, tokenStatus, useAdmin, useTokenDate } from '../lib/admin.js';
 import Content, { sections } from './Content.jsx';
 import Announcements from './Announcements.jsx';
+import ContactDetails from './ContactDetails.jsx';
 import Complaints from './Complaints.jsx';
 import Dashboard from './Dashboard.jsx';
 import Icon from './Icons.jsx';
@@ -107,6 +108,7 @@ export default function AdminApp() {
           <NavLink to={A('/complaints')}><Icon n="inbox" />Complaints</NavLink>
           <span className="ad-navhead">Website</span>
           {Object.entries(sections).map(([k, c]) => <NavLink key={k} to={A('/' + k)}><Icon n={c.icon} />{c.label}</NavLink>)}
+          <NavLink to={A('/contact')}><Icon n="phone" />Contact details</NavLink>
         </nav>
         <div className="ad-user">
           <div className="ad-who">
@@ -127,6 +129,7 @@ export default function AdminApp() {
           <Route index element={<Dashboard email={session.user.email} />} />
           <Route path="complaints" element={<Complaints />} />
           <Route path="announcements" element={<Announcements />} />
+          <Route path="contact" element={<ContactDetails />} />
           <Route path=":section" element={<Content />} />
           <Route path="*" element={<Navigate to={A()} replace />} />
         </Routes>

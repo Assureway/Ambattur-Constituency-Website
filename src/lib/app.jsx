@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, useCallback, useRef } from 'react';
 import * as local from '../data/content.js';
 import { schemes as localSchemes } from '../data/schemes.js';
+import { helplines as localHelplines, office as localOffice } from '../data/contact.js';
 import { supabase } from './supabase.js';
 
 const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
@@ -69,6 +70,19 @@ async function fromBanner() {
   return people.length && places.length ? people.flatMap((p, k) => [p, places[k % places.length]]) : [...people, ...places];
 }
 
+// The office details and important numbers from the admin. A phone number or note left empty is simply not shown
+async function fromContact() {
+  const { data, error } = await supabase.from('contact_info').select('*').eq('id', 1).maybeSingle();
+  if (error) throw error;
+  if (!data) return null;
+  const two = (en, ta) => [en, ta || en];
+  const lines = (Array.isArray(data.helplines) ? data.helplines : []).map(g => ({
+    title: two(g.title_en, g.title_ta), urgent: !!g.urgent,
+    items: (g.items || []).map(x => ({ name: two(x.name_en, x.name_ta), note: x.note_en ? two(x.note_en, x.note_ta) : undefined, phone: x.phone }))
+  })).filter(g => g.items.length);
+  return { office: { address: two(data.address_en, data.address_ta), phone: data.phone, email: data.email, hours: two(data.hours_en, data.hours_ta) }, helplines: lines };
+}
+
 // Announcements the office added by hand in the admin
 async function fromAnnouncements() {
   const { data, error } = await supabase.from('announcements').select('*').eq('published', true).order('date', { ascending: false });
@@ -81,7 +95,7 @@ const NEWS_WAIT = 15000;
 
 export function AppProvider({ children }) {
   const [lang, setLangState] = useState(load('lang') === 'ta' ? 'ta' : 'en');
-  const [content, setContent] = useState({ videos: local.videos, initiatives: local.initiatives, upcoming: local.upcoming, schemes: localSchemes, slides: local.slides });
+  const [content, setContent] = useState({ videos: local.videos, initiatives: local.initiatives, upcoming: local.upcoming, schemes: localSchemes, slides: local.slides, office: localOffice, helplines: localHelplines });
   // Announcements are only ever the real posts: news is 'loading', 'ready' or 'failed', and there is no sample content to fall back to
   const [{ announcements, news }, setNews] = useState({ announcements: [], news: supabase ? 'loading' : 'failed' });
   const [toastMsg, setToastMsg] = useState(null);
@@ -92,11 +106,12 @@ export function AppProvider({ children }) {
     if (!supabase) return;
     // Videos and initiatives each fall back to the local content if they are empty or cannot be reached
     const put = c => setContent(old => ({ ...old, ...Object.fromEntries(Object.entries(c).filter(([, v]) => v.length)) }));
-    Promise.allSettled([fromSupabase(), fromUpcoming(), fromSchemes(), fromBanner()]).then(([own, soon, plans, banner]) => {
+    Promise.allSettled([fromSupabase(), fromUpcoming(), fromSchemes(), fromBanner(), fromContact()]).then(([own, soon, plans, banner, contact]) => {
       if (own.value) put(own.value);
       if (soon.value) put({ upcoming: soon.value });
       if (plans.value) put({ schemes: plans.value });
       if (banner.value) put({ slides: banner.value });
+      if (contact.value) setContent(old => ({ ...old, office: contact.value.office, ...(contact.value.helplines.length && { helplines: contact.value.helplines }) }));
     });
     const failed = () => setNews(old => old.news === 'loading' ? { announcements: [], news: 'failed' } : old);
     const late = setTimeout(failed, NEWS_WAIT);

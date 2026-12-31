@@ -1,6 +1,6 @@
 import { useApp } from '../lib/app.jsx';
 import { PageHead } from '../components/Common.jsx';
-import { helplines, office, tel } from '../data/contact.js';
+import { tel } from '../data/contact.js';
 
 // Replace the map position with the exact office location once it is confirmed.
 const MAP = 'https://www.openstreetmap.org/export/embed.html?bbox=80.1300%2C13.0950%2C80.1800%2C13.1330&layer=mapnik&marker=13.1143%2C80.1548';
@@ -8,7 +8,7 @@ const MAP = 'https://www.openstreetmap.org/export/embed.html?bbox=80.1300%2C13.0
 const Phone = () => <svg className="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h3l1.500 4-2 1.500a10 10 0 0 0 5 5l1.500-2 4 1.500v3a2 2 0 0 1-2 2A15 15 0 0 1 4 6a2 2 0 0 1 2-2z" /></svg>;
 
 export default function Contact() {
-  const { t, i } = useApp();
+  const { t, i, office, helplines } = useApp();
   return (
     <>
       <PageHead title={t('Contact', 'தொடர்பு')} />
@@ -32,7 +32,7 @@ export default function Contact() {
               <div key={group.title[0]} className={'line-group' + (group.urgent ? ' urgent' : '')}>
                 <h3>{group.title[i]}</h3>
                 <ul>{group.items.map(x => (
-                  <li key={x.phone}><a href={tel(x.phone)}><span><b>{x.name[i]}</b>{x.note && <small>{x.note[i]}</small>}</span><strong><Phone />{x.phone}</strong></a></li>
+                  <li key={x.name[0] + x.phone}><a href={tel(x.phone)}><span><b>{x.name[i]}</b>{x.note && <small>{x.note[i]}</small>}</span><strong><Phone />{x.phone}</strong></a></li>
                 ))}</ul>
               </div>
             ))}
