@@ -1,16 +1,24 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useApp } from '../lib/app.jsx';
+import LangSwitch from './LangSwitch.jsx';
 import Photo from './Photo.jsx';
 import Search from './Search.jsx';
 
 export default function Header() {
-  const { lang, setLang, size, setSize, t } = useApp();
+  const { t } = useApp();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+  const [stuck, setStuck] = useState(false);
   const home = pathname === '/';
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => { const k = e => e.key === 'Escape' && setOpen(false); document.addEventListener('keydown', k); return () => document.removeEventListener('keydown', k); }, []);
+  // The two photos and the name stay at the top of the page; only the glass capsule, always in the middle, follows. Once they are out of view its glass turns darker
+  useEffect(() => {
+    const s = () => setStuck(scrollY > 80);
+    s(); addEventListener('scroll', s, { passive: true });
+    return () => removeEventListener('scroll', s);
+  }, []);
 
   // On the home page the menu scrolls to the section; elsewhere it opens the page
   const item = (hash, path, en, ta, prefix = path) => {
@@ -19,32 +27,31 @@ export default function Header() {
   };
 
   return (
-    <header className="site">
-      <div className="bar">
-        <button className="menu-btn" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{t('Menu', 'பட்டி')}</button>
-        <div className="sizes" role="group" aria-label="Text size">
-          {[['100', 'Normal text'], ['112.5', 'Large text'], ['125', 'Largest text']].map(([s, l]) => <button key={s} aria-label={l} aria-pressed={size === s} onClick={() => setSize(s)}>A</button>)}
-        </div>
-        <button id="lang" className="lang" lang={lang === 'en' ? 'ta' : 'en'} onClick={() => setLang(lang === 'en' ? 'ta' : 'en')}>{lang === 'en' ? 'தமிழ்' : 'English'}</button>
-      </div>
-      <div className="brand">
-        <div className="leaders">
-          <span className="portrait"><svg aria-hidden="true" viewBox="0 0 60 72"><circle cx="30" cy="27" r="12" /><path d="M6 72c0-17 10-26 24-26s24 9 24 26z" /></svg><Photo src="/assets/cm-vijay-official.jpg" alt="Chief Minister Vijay" /></span>
-          <span className="portrait"><svg aria-hidden="true" viewBox="0 0 60 72"><circle cx="30" cy="27" r="12" /><path d="M6 72c0-17 10-26 24-26s24 9 24 26z" /></svg><Photo src="/assets/mla-balamurugan.jpg" alt="Ambattur MLA G. Balamurugan" /></span>
-        </div>
-        <Link className="sitename" to="/"><b>{t('Ambattur Constituency', 'அம்பத்தூர் தொகுதி')}</b><span>{t('Chennai District, Tamil Nadu', 'சென்னை மாவட்டம், தமிழ்நாடு')}</span></Link>
-        <div className={'menu' + (open ? ' open' : '')} id="menu">
+    <header className={'site' + (home ? ' home' : '') + (stuck ? ' stuck' : '')}>
+      <div className="top">
+        <Link className="who" to="/" aria-label={t('G. Balamurugan, MLA, Ambattur. Home', 'ஜி. பாலமுருகன், அம்பத்தூர் சட்டமன்ற உறுப்பினர். முகப்பு')}>
+          <span className="face"><Photo src="/assets/nav-mla-balamurugan.jpg" alt="" /></span>
+          <span className="name"><b>{t('G. Balamurugan', 'ஜி. பாலமுருகன்')}</b><small>{t('MLA . Ambattur', 'ச.ம.உ . அம்பத்தூர்')}</small></span>
+        </Link>
+        <div className={'pill' + (open ? ' open' : '')} id="menu">
           <nav aria-label="Main">
             <ul>
               {item('#announcements', '/announcements', 'Announcements', 'அறிவிப்புகள்')}
               {item('#initiatives', null, 'Initiatives', 'முன்னெடுப்புகள்', '/initiatives/')}
-              {item('#watch', '/videos', 'Speeches and videos', 'உரைகளும் காணொளிகளும்')}
+              <li><Link to="/schemes" aria-current={pathname.startsWith('/schemes') ? 'page' : undefined}>{t('Schemes', 'திட்டங்கள்')}</Link></li>
+              {item('#watch', '/videos', 'Interviews & Events', 'நேர்காணல்களும் நிகழ்வுகளும்')}
+              <li><Link to="/complaint" aria-current={pathname === '/complaint' ? 'page' : undefined}>{t('Complaint', 'புகார்')}</Link></li>
               <li><Link to="/contact" aria-current={pathname === '/contact' ? 'page' : undefined}>{t('Contact', 'தொடர்பு')}</Link></li>
             </ul>
           </nav>
           <Search onPick={() => setOpen(false)} />
         </div>
-        <img className="emblem" src="/assets/tn-emblem.svg" alt="Government of Tamil Nadu emblem" />
+        {/* The language switch stands beside the capsule. The menu button is for phones and tablets: the menu opens below the header */}
+        <div className="small">
+          <LangSwitch />
+          <button className="burger" aria-expanded={open} aria-controls="menu" aria-label={t('Menu', 'பட்டி')} onClick={() => setOpen(!open)}><svg aria-hidden="true" viewBox="0 0 24 24"><path d={open ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16'} /></svg></button>
+        </div>
+        <span className="face cm"><Photo src="/assets/nav-cm-vijay.jpg" alt={t('Chief Minister Vijay', 'முதலமைச்சர் விஜய்')} /></span>
       </div>
     </header>
   );

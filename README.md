@@ -3,22 +3,29 @@
 Same design as the static prototype (`styles.css` is copied unchanged; additions are in `src/extra.css`).
 
     npm install
-    npm run dev       # http://127.0.0.1:5173
+    npm run dev       # http://localhost:5173
     npm run build     # output in dist/
 
 ## Pages
-Home, All announcements, announcement page, All videos, video page, seven initiative pages, Contact (with map), Privacy, Terms.
+Home, All announcements, announcement page, All videos, video page, five initiative pages, Contact (with map), Privacy, Terms.
+Schemes, and a complaint page (written, voice, photo of a letter, tracking by ticket ID) that saves to Supabase: tables and rules in `supabase/complaints.sql`, sending in `src/lib/complaints.js`. The list of wards and the grievance codes are in both `src/data/complaint.js` and that SQL file: change both.
+
+Letters are read on the visitor's device by Tesseract.js (`src/lib/letter.js`); its files are in `public/ocr`, copied from `tesseract.js` 7.0.0, `tesseract.js-core` 7.0.0 and `@tesseract.js-data` (4.0.0_best_int). When updating the package, copy them again.
+Training registration still needs its form (`src/pages/Soon.jsx`).
 
 ## Content
 - Without Supabase, content comes from `src/data/content.js`.
 - Banner figures (registered, resolved, events): `stats` at the top of `src/data/content.js`, always read from this file. The percentage is calculated.
 - With Supabase: run `supabase/schema.sql`, copy `.env.example` to `.env`, fill in the URL and anon key. The site then reads published rows only (read-only public access); if the database is empty or unreachable it falls back to the local content.
+- Official latest announcements can fill themselves from Instagram: see `INSTAGRAM.md`.
 - Photos and videos: upload to a public Storage bucket and paste the URL into `image_url`, `photos` or `url`.
 
 ## Deploy (Render, static site)
 `render.yaml` is included (build `npm install && npm run build`, publish `dist`, all paths rewritten to `/index.html`). Add the two `VITE_SUPABASE_*` variables in the Render dashboard.
 
 ## Still to do before launch
+See `NEXT-STEPS.md` for the current checklist and dates.
+
 Real complaint and event figures; real office address, phone, email and map position; initiative aim and progress text; video links; photo credits for CC BY / CC BY-SA images; Tamil text review; app download link.
 
 ## Image credits (upcoming initiatives, Wikimedia Commons)

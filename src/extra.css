@@ -1,4 +1,4 @@
-/* Additions only. styles.css is the approved design and is unchanged. */
+/* Additions and later changes. styles.css is the original design and is unchanged; this file loads after it. */
 /* A whole card or strip is clickable, with no visible change */
 .stretch{color:inherit;text-decoration:none}
 .stretch::after{content:"";position:absolute;inset:0}
@@ -6,8 +6,6 @@
 .stretch:focus-visible{outline:0}
 .stretch:focus-visible::after{outline:3px solid var(--yellow);outline-offset:-3px;border-radius:.35rem}
 .listing .stretch:focus-visible::after{outline-color:var(--maroon);outline-offset:3px}
-.init-link{position:absolute;inset:0;z-index:2}
-.init-link:focus-visible{outline-offset:-4px;outline-color:var(--yellow);border-radius:1.5rem}
 .page-head .back{text-decoration:underline}
 
 /* Detail, contact and legal pages reuse the page head, fonts and colours of the rest of the site */
@@ -32,30 +30,36 @@ html[lang=ta] .detail-sub{font-size:clamp(1.25rem,1.8vw,1.55rem)}
 .map{width:100%;min-height:26rem;border:1px solid var(--line);border-radius:.35rem}
 @media (max-width:60rem){.contact-grid{grid-template-columns:minmax(0,1fr)}}
 
-/* Initiatives header: the "Upcoming initiatives" / "Our initiatives" switch at the top right */
-.init-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem 2rem}
-.link-btn{color:#fff;font-size:1.125rem;font-weight:650;text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:.35em;padding:.4rem 0}
-.link-btn:hover{color:var(--yellow)}
+/* Initiative cards */
+.initiatives .head p{font-size:1.15rem;color:#F6E4E6;margin-top:.6rem}
 .initiatives :focus-visible{outline-color:var(--yellow)}
-/* Upcoming initiatives: same strips, drawn on the deep colour instead of a photo */
-.inits.soon li{cursor:pointer}
-.inits.soon li::after{background:linear-gradient(0deg,#2b040af7 0,#2b040acc 45%,#2b040a8c)}
-.inits.soon li.open::after{background:linear-gradient(0deg,#2b040af2 0,#2b040a8c 55%,#2b040a40)}
-.inits.soon .num{position:absolute;z-index:1;left:50%;top:1.25rem;translate:-50% 0;font-family:var(--serif);font-size:1.5rem;color:var(--yellow)}
-.inits.soon li.open .num{left:1.75rem;translate:none;font-size:clamp(2.4rem,4vw,3.6rem);line-height:1}
-.inits.soon h3 button{color:inherit;text-align:inherit;font:inherit;writing-mode:inherit;white-space:inherit}
-.inits.soon .open h3{bottom:6.5rem}
-.inits.soon .value{position:absolute;z-index:1;left:1.75rem;right:1.75rem;bottom:1.5rem;font-size:1.1rem;color:#F6E4E6;display:none;animation:rise .5s .2s both}
-.inits.soon .open .value{display:block}
-@media (max-width:60rem){
-  .inits.soon li::after,.inits.soon li.open::after{background:linear-gradient(0deg,#2b040af7 0,#2b040acc 45%,#2b040a59)}
-  .inits.soon li{min-height:15rem}
-  .inits.soon li:first-child{min-height:15rem}
-  .inits.soon .num,.inits.soon li.open .num{left:16px;top:14px;translate:none;font-size:1.6rem}
-  .inits.soon h3,.inits.soon .open h3{bottom:4.75rem;font-size:1.2rem}
-  .inits.soon li:first-child h3{font-size:1.2rem}
-  .inits.soon .value,.inits.soon .open .value{display:block;left:16px;right:16px;bottom:14px;font-size:.95rem;animation:none}
-}
+.init-card{display:flex;flex-direction:column;background:var(--night);color:#fff;border-radius:1.25rem;overflow:hidden}
+.init-body{position:relative;flex:1;padding:1rem 1.1rem 1.25rem}
+.init-body h3{font-family:var(--serif);font-weight:400;font-size:1.3rem;line-height:1.2}
+html[lang=ta] .init-body h3{font-size:1.15rem;line-height:1.45}
+.init-body p{color:#F6E4E6;margin-top:.5rem}
+.init-body:hover .stretch{color:var(--yellow)}
+.slider{position:relative}
+.slider ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none}
+.slider ul::-webkit-scrollbar{display:none}
+.slider li{flex:0 0 100%;scroll-snap-align:start}
+.slider img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.slider button{position:absolute;top:50%;translate:0 -50%;display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--yellow);color:var(--deep);transition:background .15s}
+.slider button:hover{background:#fff}
+.slider button .ico{width:1.2rem;height:1.2rem;stroke-width:3}
+.slider .prev{left:.75rem}.slider .prev .ico{rotate:180deg}
+.slider .next{right:.75rem}
+.slider .at{position:absolute;right:.75rem;bottom:.75rem;background:#2b040acc;border-radius:99px;padding:.1rem .7rem;font-size:.9375rem;font-variant-numeric:tabular-nums}
+
+/* Video cards: the video on top, its title and description below */
+.cards h3{font-size:1.2rem;font-weight:650;line-height:1.35;margin-top:.9rem}
+.cards h3 a{text-decoration:none}
+.cards h3 a:hover{color:var(--maroon);text-decoration:underline;text-underline-offset:.3em}
+.cards p{color:var(--soft);margin-top:.35rem}
+.cards .thumb,.card-video{border-radius:.35rem}
+.card-video{display:block;width:100%;aspect-ratio:16/9;border:0;background:var(--night)}
+.cards.three{margin-top:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:48rem){.cards.three{grid-template-columns:minmax(0,1fr)}}
 
 /* All videos: a cover photo behind the play button */
 .thumb{position:relative;overflow:hidden}
@@ -85,8 +89,190 @@ html[lang=ta] .detail-sub{font-size:clamp(1.25rem,1.8vw,1.55rem)}
   .figures .done{order:1;grid-column:1/-1;border-left:0;border-top:1px solid #ffffff38}
 }
 
-/* Home announcements: three per row on wide screens */
-@media (min-width:62rem){#announcements .notices{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Home announcements and initiatives: one row that never wraps. --n is how many cards are in view;
+   a part card on smaller screens shows that the row scrolls */
+.row{--gap:1rem;display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.row>*{flex:0 0 calc((100% - (var(--n) - 1)*var(--gap))/var(--n));min-width:0;scroll-snap-align:start}
+.row.notices{--n:6}
+.row.init-cards{--n:5}
+@media (max-width:75rem){.row.notices,.row.init-cards{--n:3.4}}
+@media (max-width:56rem){.row.notices,.row.init-cards{--n:2.3}}
+@media (max-width:40rem){.row.notices,.row.init-cards{--n:1.2}}
+@media (min-width:62rem){:is(#announcements,#initiatives) .wrap{padding-inline:clamp(1rem,1.5vw,1.75rem)}}
+.row-nav{display:flex;gap:.6rem}
+.row-nav button{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;background:var(--yellow);color:var(--deep);transition:opacity .15s}
+.row-nav button:disabled{opacity:.35;cursor:default}
+.row-nav .ico{width:1.2rem;height:1.2rem;stroke-width:3}
+.row-nav .prev .ico{rotate:180deg}
+.reveal+.reveal .head{margin-top:clamp(3rem,5vw,4.5rem)}
+/* Compact announcement cards: photo, date, category, title, text */
+.row.notices article{display:flex;flex-direction:column}
+.row.notices img{flex:none;aspect-ratio:1}
+.row.notices .banner-text{padding:1rem 1rem 1.25rem}
+.row.notices .meta{flex-direction:column;align-items:flex-start;gap:.35rem;font-size:.9375rem;margin-bottom:.6rem}
+.row.notices h3{font-size:1.25rem}
+html[lang=ta] .row.notices h3{font-size:1.1rem}
+.row.notices .text{font-size:1rem;line-height:1.45;margin-top:.4rem}
+html[lang=ta] .row.notices .text{font-size:.875rem;line-height:1.55}
 
-/* Home announcements: use more of the screen width */
-@media (min-width:62rem){#announcements .wrap{padding-inline:clamp(1rem,1.5vw,1.75rem)}}
+/* Header: state emblem on the left; on the right, as circles, the MLA and then the Chief Minister (larger) */
+:root{--brand:6.25rem}
+.emblem{margin-left:0}
+.leaders{align-items:center;gap:.6rem}
+.portrait{width:4.25rem;height:4.25rem;border-radius:50%}
+.portrait.cm{width:5.5rem;height:5.5rem}
+.sitename b{font-weight:700}
+.search input{border:0;background:none}
+.brand .lang-switch{display:none}
+.bar .lang-switch{margin-left:auto}
+/* Language switch: a yellow capsule that slides left (English) or right (Tamil) */
+.lang-switch{position:relative;isolation:isolate;flex:none;display:grid;grid-template-columns:1fr 1fr;align-items:center;width:104px;height:36px;padding:3px;border-radius:99px;background:var(--deep);color:#fff;font-size:14px;font-weight:650;line-height:1;text-align:center}
+.lang-switch::before{content:"";position:absolute;z-index:-1;left:3px;top:3px;bottom:3px;width:calc(50% - 3px);border-radius:99px;background:var(--yellow);transition:transform .3s cubic-bezier(.645,.045,.355,1)}
+.lang-switch[aria-checked=true]::before{transform:translateX(100%)}
+.lang-switch span{transition:color .3s}
+.lang-switch[aria-checked=false] span:first-child,.lang-switch[aria-checked=true] span:last-child{color:var(--deep)}
+.bar .lang-switch{width:124px;height:40px;font-size:16px;background:#ffffff2e}
+@media (max-width:82rem){.leaders{margin-left:auto}}
+@media (min-width:82.01rem){
+  :root{--brand:104px;--bar:0px}
+  .bar{display:none}
+  .brand .lang-switch{display:grid}
+  .leaders{gap:10px}
+  .portrait{width:68px;height:68px}
+  .portrait.cm{width:90px;height:90px}
+}
+@media (max-width:40rem){
+  :root{--brand:84px}
+  .leaders{gap:6px}
+  .portrait{width:48px;height:48px}
+  .portrait.cm{width:66px;height:66px}
+  .sitename b{font-size:17px}
+}
+
+/* Motion: the welcome banner plays when the page opens (lines rise, photo wipes open, the rest fades in).
+   In the other sections only the heading moves: it rises when the section is scrolled into view. */
+.hero{background:var(--deep)}
+.hero h1{max-width:none}
+.hero h1>span{display:block}
+@keyframes rise-in{from{transform:translateY(calc(100% + .25em));clip-path:inset(-.2em -.1em 100%)}to{transform:none;clip-path:inset(-.2em -.1em -.25em)}}
+@keyframes fade-in{from{opacity:0}}
+@keyframes wipe-in{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@media (prefers-reduced-motion:no-preference){
+  .reveal.in .head h2,.reveal.in.app h2{animation:rise-in 1.2s cubic-bezier(.645,.045,.355,1) var(--d,0s) both}
+  .hero .slides{animation:wipe-in 1.5s .4s cubic-bezier(.645,.045,.355,1) both}
+  .reveal:not(.in) .head h2,.reveal.app:not(.in) h2{opacity:0}
+}
+
+/* Tamil on laptops: tighter menu, and the longer district line wraps under the name so it never reaches the menu */
+@media (min-width:82.01rem) and (max-width:100rem){
+  html[lang=ta] .sitename{flex:none}
+  html[lang=ta] .sitename span{display:block;white-space:normal;width:0;min-width:100%}
+  html[lang=ta] .search input{width:95px;font-size:15px;padding:0 0 0 32px}
+  html[lang=ta] :is(.menu,.menu ul){gap:12px}
+  html[lang=ta] .menu li a{font-size:14.5px}
+}
+@media (min-width:82.01rem) and (max-width:86rem){html[lang=en] .search input{width:112px}}
+/* Very small phones: smaller emblem and photos leave room for the name */
+@media (max-width:22.5rem){
+  .brand{gap:8px}
+  .emblem{width:42px;height:46px}
+  .portrait{width:38px;height:38px}
+  .portrait.cm{width:52px;height:52px}
+  .sitename b,html[lang=ta] .sitename b{font-size:15px}
+  .sitename span,html[lang=ta] .sitename span{font-size:11px}
+}
+
+/* Announcements from Instagram: long captions are shortened on cards and shown in full on their own page */
+:is(.notices,.listing) h3 a,:is(.notices,.listing) .text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+:is(.notices,.listing) h3 a{-webkit-line-clamp:7}
+:is(.row.notices,.listing) h3:lang(ta){font-size:1.05rem;line-height:1.5}
+:is(.row.notices,.listing) .text:lang(ta){font-size:.875rem;line-height:1.55}
+:is(.notices,.listing) img.plain{object-fit:contain;padding:1.5rem;background:#fff}
+.detail-text{white-space:pre-line}
+.detail-img.whole{aspect-ratio:auto;width:auto;max-width:100%;max-height:44rem}
+
+/* Home announcements: captions are long, so the text is kept small. Tamil letters are wider and taller, so they go a little smaller */
+.row.notices h3:lang(en),html[lang=ta] .row.notices h3:lang(en){font-size:1.125rem;line-height:1.3}
+.row.notices h3:lang(ta),html[lang=ta] .row.notices h3:lang(ta){font-size:.9375rem;line-height:1.5}
+.row.notices .text:lang(en),html[lang=ta] .row.notices .text:lang(en){font-size:.875rem;line-height:1.5}
+.row.notices .text:lang(ta),html[lang=ta] .row.notices .text:lang(ta){font-size:.8125rem;line-height:1.6}
+
+/* Welcome banner photos: each slides in from the right as the last one leaves to the left */
+.slide{position:absolute;inset:0;overflow:hidden;transform:translateX(100%)}
+.slide:is(.on,.out){transition:transform 1s cubic-bezier(.645,.045,.355,1)}
+.slide.on{transform:none}
+.slide.out{transform:translateX(-100%)}
+.slides .slide img{opacity:1;transform:none;transition:none;object-position:50% 22%}
+.slides .slide.zoom img{transform:scale(1.14)}
+/* Wide screens: the photo sits on the right and fades into the red, so the heading does not cover faces */
+@media (min-width:60.01rem){
+  .slide img{left:auto;right:0;width:70%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+  .slide.tall img{width:48%}
+  .slides::after{background:linear-gradient(90deg,#4b0610 0,#4b0610e6 30%,#4b061000 58%),linear-gradient(0deg,#2b040acc 0,#2b040a00 40%)}
+  .hero h1{font-size:clamp(2.6rem,4vw,4.6rem)}
+  html[lang=ta] .hero h1{font-size:clamp(1.9rem,2.9vw,3.4rem)}
+  .hero-text{max-width:46vw}
+}
+/* Phones and tablets: the photo sits above the heading instead of behind it */
+@media (max-width:60rem){
+  .hero{--photo:min(66vw,26rem)}
+  .slides{bottom:auto;height:var(--photo)}
+  .slides .slide.tall img{object-position:50% 12%}
+  .slides::after{background:linear-gradient(0deg,#4b0610 0,#4b061000 28%)}
+  .hero-in{min-height:0;padding-top:calc(var(--photo) + 1rem)}
+}
+/* Tablets: an upright photo keeps to the middle, so it is not enlarged until faces are cut off */
+@media (min-width:40.01rem) and (max-width:60rem){
+  .slides .slide.tall img{left:20%;width:60%;object-position:50% 15%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15% 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15% 85%,transparent)}
+}
+
+/* The welcome banner fills the screen below the header. --head is the height of the header */
+.hero{--head:calc(var(--brand) + var(--bar) + 9px)}
+@media (min-width:60.01rem){.hero-in{min-height:calc(100vh - var(--head));min-height:calc(100svh - var(--head))}}
+@media (max-width:60rem){
+  .hero{--photo:clamp(min(66vw,26rem),100svh - 42rem,66vw)}
+  .hero-in{min-height:calc(100svh - var(--head));align-content:start}
+}
+/* Wide screens: the figures sit near the foot of the banner, with the heading centred in the space above */
+@media (min-width:60.01rem){.hero-in{grid-template-rows:1fr auto;align-content:stretch;padding-bottom:2.25rem}}
+
+/* Header without the emblem: only the Chief Minister's photo, on the right */
+:root{--brand:5rem}
+.brand{padding-inline:var(--gutter)}
+.portrait.cm{width:3.75rem;height:3.75rem}
+@media (min-width:82.01rem){
+  :root{--brand:84px}
+  .brand{padding-inline:28px}
+  .portrait.cm{width:62px;height:62px}
+}
+@media (max-width:40rem){
+  :root{--brand:68px}
+  .portrait.cm{width:50px;height:50px}
+}
+@media (max-width:22.5rem){.portrait.cm{width:44px;height:44px}}
+
+/* Initiative cards: photos slide by themselves, one card at a time (see lib/turns.js) */
+.init-card{position:relative}
+.slider{aspect-ratio:4/3;overflow:hidden}
+.shot{position:absolute;inset:0;transform:translateX(100%)}
+.shot.on{transform:none}
+.shot.out{transform:translateX(-100%)}
+@keyframes shot-in{from{transform:translateX(100%)}}
+@keyframes shot-out{from{transform:none}}
+.moved .shot.on{animation:shot-in .6s cubic-bezier(.645,.045,.355,1)}
+.moved .shot.out{animation:shot-out .6s cubic-bezier(.645,.045,.355,1)}
+.slider .shot img{height:100%;aspect-ratio:auto}
+.register{position:absolute;z-index:1;top:.75rem;right:.75rem;background:var(--yellow);color:var(--deep);font-size:.9375rem;font-weight:650;line-height:1.2;text-decoration:none;padding:.6rem .95rem;border-radius:99px;box-shadow:0 2px 10px #2b040a59;transition:background .15s}
+.register:hover{background:#fff}
+
+/* Complaint band: website form and app side by side */
+.app-links{display:flex;flex-wrap:wrap;gap:.9rem}
+.get.line{padding-inline:1.7rem;background:none;color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep)}
+.get.line:hover{background:var(--deep);color:#fff}
+
+/* Footer: social pages */
+.social{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;margin-top:1.25rem}
+.footer .social a{display:inline-flex;align-items:center;gap:.55rem;min-height:2.75rem;font-weight:550}
+.social svg{width:1.6rem;height:1.6rem;fill:none;stroke:var(--yellow);stroke-width:1.8;stroke-linejoin:round}
+.social .dot{fill:var(--yellow);stroke:none}

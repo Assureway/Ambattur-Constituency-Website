@@ -42,5 +42,8 @@ alter table initiatives enable row level security;
 create policy "public reads published" on announcements for select using (published);
 create policy "public reads published" on videos for select using (published);
 create policy "public reads published" on initiatives for select using (published);
+-- New Supabase projects do not give access to tables by themselves
+grant select on announcements, videos, initiatives to anon, authenticated;
+grant select, insert, update, delete on announcements, videos, initiatives to service_role;
 -- No insert/update/delete policies: only the build team (service role / dashboard) can change content in Phase 1.
 -- Storage: create a public bucket "media" for photos and videos; upload through the dashboard.

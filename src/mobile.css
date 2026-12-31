@@ -1,0 +1,301 @@
+/* Phones and tablets: one scale of sizes for every page. Loads last; nothing here touches computers (1200px and wider).
+
+                     phone (to 640px)   tablet (641 to 1199px)
+   Welcome heading        28                 44
+   Page heading           25                 32
+   Section heading        22                 27
+   Card heading           15-16              17-18
+   Text                   15                 16
+   Small text             12-13              13
+   Buttons (height)       42                 44
+   Text boxes keep 16px letters: iPhones zoom the page in when they are smaller.
+   Tamil letters are wider, so Tamil headings are a little smaller. */
+@media (max-width:1199.98px){
+  :root{--gutter:var(--side);--h1:44px;--title:32px;--h2:27px;--h3:18px;--text:16px;--note:13px;--btn:44px}
+  html[lang=ta]{--h1:34px;--title:26px;--h2:22px;--h3:16px}
+
+  /* Header */
+  .small .lang-switch.lang-switch{width:92px;height:30px;padding:0 2px;font-size:11px}
+  .small .lang-switch.lang-switch::before{left:2px;top:2px;bottom:2px;width:43px;transform:translateX(43px)}
+  .small .lang-switch.lang-switch[aria-checked=true]::before{transform:none}
+  .small .lang-switch::after{content:"";position:absolute;inset:-8px 0} /* easy to tap although it looks small */
+  .pill a{padding:12px 0;font-size:16px}
+  .site .search{margin-top:16px}
+  .site .search input{height:44px}
+  .site .search .ico{top:22px}
+
+  /* Section headings and links */
+  html[lang] :is(#announcements .head h2,.initiatives .head:has(.row-hint) h2,.initiatives .head h2,#watch .head h2,.schemes-band h2,.app h2,.library .head h2,.library.schemes h2,.complaint h2,.training h2){font-size:var(--h2);line-height:1.3}
+  .initiatives .head h2{margin-left:0;margin-bottom:0}
+  .initiatives .head{margin-left:0}
+  .row-hint{margin-bottom:0;font-size:13px}
+  html[lang] :is(#announcements,.section) .more{margin:16px 0 0;padding:8px 0;gap:10px;font-size:15px;line-height:1.4}
+  html[lang] :is(#announcements,.section) .more .ico{width:17px;height:17px}
+  html[lang] :is(#announcements,.section) .row-nav button{width:38px;height:38px}
+  #announcements .row-nav{gap:6px;margin-right:0}
+  .row-nav{gap:6px}
+  .row-nav .ico{width:17px;height:17px}
+
+  /* Welcome banner: only as tall as what is in it */
+  html[lang] .hero.hero h1{font-size:var(--h1);line-height:1.15}
+  html[lang] .hero.hero p.place{font-size:17px;line-height:1.45;margin-top:4px}
+  .hero .btn{min-height:var(--btn);font-size:14px}
+  .hero .figures dd:not(.share){font-size:32px;line-height:38px}
+  .hero .figures dt{font-size:13px;line-height:18px}
+  .hero .figures>div{min-height:0}
+
+  .cap{font-family:"Noto Sans Tamil",var(--sans3)} /* the same letters as the text in it, so its four lines keep their height */
+  /* Cards. Every row runs on to the edge of the screen */
+  .row.notices.notices{margin-inline:calc(-1*var(--side));padding-inline:var(--side);scroll-padding-inline:var(--side)}
+  .row.videos{margin-inline:calc(-1*var(--side));padding-inline:var(--side);scroll-padding-inline:var(--side)}
+  .row.init-cards.init-cards{padding-left:var(--side);scroll-padding-inline:var(--side)}
+  .row.init-cards>.init-card{--w:250px;--t:260px;flex-basis:var(--w);height:var(--t)}
+  .init-card .stretch::after{height:var(--t)}
+  html[lang] .init-card h3{font-size:var(--h3);line-height:1.3}
+  html[lang] .init-card .init-body p{font-size:12.5px;line-height:1.35}
+  html[lang] .cards :is(h3,h3 a){font-size:var(--h3);line-height:1.35}
+  html[lang] :is(.row.videos,.library .cards) p{font-size:var(--note);line-height:1.5}
+  html[lang] .cards .kind{font-size:var(--note)}
+  .schemes-band p,.app p{font-size:var(--text);line-height:1.6}
+  .app p{margin-top:4px}
+  :is(.find,.app .get,.load-more){min-height:var(--btn);font-size:14.5px}
+
+  /* Inside pages */
+  html[lang] .page-head h1{font-size:var(--title);line-height:1.2}
+  html[lang=ta] .page-head h1{line-height:1.4}
+  html[lang] .page-head h1.long{font-size:20px;line-height:1.45}
+  .library,.library .detail-text,.library .plain-link{font-size:var(--text)}
+  .lead.lead,.course-lead,html[lang=ta] .course-lead{font-size:var(--text);line-height:1.6}
+  .facts dd{font-size:var(--text)}
+  .finder-start .find{min-height:48px;font-size:16px}
+
+  /* Footer */
+  .foot-name h2{font-size:var(--h2)}
+  .foot-name p{margin-top:4px;font-size:15px}
+  .footer .social{margin-top:10px}
+  .footer .social a{font-size:14px;min-height:40px}
+  .footer :is(h3,dd,nav li a){font-size:13px}
+  .footer dt{font-size:12px}
+}
+/* Tablets held upright: the banner has the photo on top, as on phones */
+@media (max-width:60rem){
+  .hero .hero-in{min-height:0;row-gap:22px;padding-bottom:28px}
+  .socials{margin-bottom:-8px}
+  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot-name{grid-column:1/-1}
+}
+/* Resolved share: a small percentage over a short, thin bar, right beside the number */
+@media (max-width:48rem){
+  .hero .figures .share{justify-self:start;align-self:center;width:34px;padding:0;margin-left:4px;font-size:11px;line-height:1}
+  .hero .share b{display:block;padding:0;background:none;color:var(--gold);font-weight:700}
+  .hero .share .track{margin-top:4px;height:3px}
+}
+
+@media (min-width:40.01rem) and (max-width:48rem){
+  .schemes-band .wrap{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:24px}
+  .section.schemes-band{padding-block:32px}
+  .everyone .person{--face:36px}
+  .everyone span{font-size:8.5px;padding:.15em .6em}
+  .town-name{font-size:14px;top:0}
+  .offer{left:36%;max-width:62%;font-size:11.5px}
+}
+
+@media (max-width:40rem){
+  :root{--brand:60px;--h1:28px;--title:25px;--h2:22px;--h3:16px;--text:15px;--note:12.5px;--btn:42px}
+  html[lang=ta]{--h1:24px;--title:21px;--h2:18.5px;--h3:14px}
+
+  /* Header */
+  .face{width:34px;height:34px}
+  .who{gap:7px}
+  .small{top:12px;right:calc(var(--side) + 41px);gap:7px}
+  .burger{width:36px;height:36px}
+  .burger svg{width:20px;height:20px}
+  .small .lang-switch.lang-switch{width:82px;height:26px;font-size:10px}
+  .small .lang-switch.lang-switch::before{width:38px;transform:translateX(38px)}
+  html[lang] .name b{font-size:13px}
+  html[lang] .name small{font-size:11px;margin-top:0}
+  html[lang=ta] .name b{font-size:12px}
+  html[lang=ta] .name small{font-size:10.5px}
+  .pill{border-radius:16px;padding:2px 16px 16px}
+  .pill a{font-size:15px}
+
+  /* The same space above and below every section */
+  html[lang] :is(.section#announcements,.section.initiatives,#watch,.section.schemes-band){padding-block:32px}
+  .app-in{padding-block:28px;gap:16px}
+  html[lang] :is(#announcements,#watch,.schemes-band) .head{gap:12px;margin-bottom:12px}
+  #watch .head{flex-wrap:nowrap}
+  html[lang] #announcements .head{align-items:center}
+  html[lang] :is(#announcements,.section) .more{margin-top:12px;font-size:14px}
+  html[lang] :is(#announcements,.section) .row-nav button{width:34px;height:34px}
+  .row-nav .ico,html[lang] #announcements .row-nav .ico{width:15px;height:15px}
+  .row-hint{font-size:12px}
+
+  /* Welcome banner */
+  html[lang] .hero.hero p.place{font-size:15px}
+  .hero .hero-in{row-gap:16px;padding-bottom:24px}
+  .hero .actions{gap:8px;margin-top:14px}
+  .hero .btn{position:relative;min-height:32px;padding:0 11px;border-width:1px;border-radius:9px;font-size:12px}
+  .hero .btn::after{content:"";position:absolute;inset:-6px -3px} /* easy to tap although it looks small */
+  .socials{font-size:14px;gap:4px;margin-bottom:-6px}
+  .socials span{margin-right:6px}
+  .socials svg{width:26px;height:26px}
+  .hero .figures{gap:16px 32px;padding:16px;border-radius:18px}
+  .hero .figures dd:not(.share){font-size:26px;line-height:30px}
+  .hero .figures dt{font-size:12px;line-height:16px}
+
+  /* Cards: one and a part of the next, so it is clear that there are more */
+  .row.notices.notices{--n:1.65;--gap:14px}
+  .poster{border-radius:14px}
+  .photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .photos li{border-radius:12px}
+  .photos li:first-child:nth-last-child(odd){grid-column:1/-1}
+  .read{font-size:12.5px;margin-top:4px}
+  .row.init-cards.init-cards{--gap:14px;--room:22px}
+  .row.init-cards>.init-card{--w:218px;--t:236px;border-radius:14px}
+  .init-card .init-body{padding-left:14px;min-height:84px}
+  html[lang] .init-card .init-body p{font-size:12px}
+  .init-card .tag{left:10px}
+  .init-card :is(.at,.register){right:10px}
+  .init-card :is(.at,.tag){line-height:23px;padding-inline:9px}
+  .init-card .register{font-size:11px;line-height:24px;padding-inline:10px}
+  .go{width:28px;height:28px;right:12px;bottom:16px}
+  .row-line{width:120px;margin-top:0}
+  .row-line>div{height:4px}
+  .initiatives .reveal+.reveal .head{margin-top:8px}
+  .row.videos{--n:1.4;--gap:14px}
+  .row.videos p{font-size:12px}
+  .cards .thumb.thumb .play{width:44px;height:44px}
+  .cards .thumb.thumb .play::after{width:18px;height:18px}
+
+  .schemes-band .wrap{gap:16px}
+  .schemes-band .find{margin-top:16px}
+  .app-links{gap:10px;width:100%}
+  .app .get{flex:1 1 auto;white-space:nowrap}
+  :is(.find,.load-more,.tool.tool){padding-block:6px;text-align:center;line-height:1.35}
+  .load-more.load-more{margin-top:28px}
+
+  /* Inside pages. --r scales the spaces of the schemes and complaint pages */
+  .library:is(.schemes,.complaint){--r:15px}
+  .page-head.page-head{padding-block:8px 22px}
+  .page-head .back{min-height:34px;font-size:13px;border-radius:10px}
+  html[lang] .page-head h1{margin-top:12px}
+  html[lang] .page-head h1.long{font-size:17px}
+  .library{padding-block:20px 36px}
+  html[lang] .library .detail-sub{font-size:18px;margin-top:24px}
+  html[lang=ta] .library .detail-sub{font-size:16px}
+  html[lang] .library .detail-sub.first{margin-top:0}
+  .library .count,.filters.filters button{font-size:13px}
+  .filters.filters{gap:8px}
+  .filters.filters button{min-height:36px;padding-inline:13px}
+  .library .list-bar{margin-bottom:16px}
+  .posters{gap:20px 12px}
+  .library .cards{margin-top:16px}
+  .facts dt{font-size:13px}
+  .facts dd{margin-bottom:12px}
+  .contact-grid .facts{padding:18px 18px 6px}
+  .contact section{margin-top:28px}
+  .contact .preview{font-size:13px}
+  html[lang] .line-group h3{padding:10px 14px;font-size:15px}
+  .line-group a{min-height:46px;padding:8px 14px}
+  :is(.line-group,.people) b{font-size:14px}
+  :is(.line-group,.people) small{font-size:12px}
+  .line-group strong,.people :is(strong,a){font-size:14px}
+  .people{gap:8px}
+  .people li{padding:8px 14px}
+  .people i{width:34px;height:34px;font-size:13px}
+  .contact-grid .map{min-height:280px;height:280px}
+
+  .complaint section{padding:18px 16px;border-radius:18px}
+  .tabs.tabs{margin-bottom:14px;border-radius:16px}
+  .tabs.tabs a{min-height:44px;border-radius:12px;font-size:12.5px;flex-direction:row;gap:7px}
+  html[lang] .complaint :is(legend,.status h3){font-size:17px}
+  html[lang=ta] .complaint :is(legend,.status h3){font-size:15.5px}
+  .complaint fieldset{gap:14px;padding-block:20px}
+  .field :is(input,select,textarea){min-height:44px;font-size:16px}
+  .hint,.complaint :is(legend,.label) small,.library .preview{font-size:13.5px}
+  .tool.tool{min-height:42px;font-size:13.5px}
+  .complaint .load-more.send{min-height:46px;font-size:15px}
+  .mic{width:72px;height:72px;margin:4px}
+  .schemes .guide .mic .ico,.complaint .mic .ico{width:32px;height:32px}
+  .finder-start.finder-start{gap:24px;padding-block:4px}
+  .finder-start .find{min-height:46px;font-size:15px}
+  .narrow .guide{margin-top:0}
+  .guide{padding:18px 16px;border-radius:18px}
+  .guide :is(p,small){font-size:13.5px}
+  .choice,.scheme b,.guide b{font-size:15px}
+  html[lang] .choice.big{font-size:17px}
+  html[lang=ta] .choice.big{font-size:15px}
+  html[lang] .schemes h3{font-size:18px}
+  html[lang=ta] .schemes h3{font-size:16px}
+  .scheme-body{font-size:14px}
+
+  .training section{margin-top:28px}
+  .training>.wrap>h2{margin:28px 0 12px}
+  html[lang] .training h3{font-size:16px}
+  html[lang=ta] .training h3{font-size:15px}
+  .course,.course-facts li,.course-learn li,.course-paths,.course-steps{border-radius:16px}
+  .course img{height:180px}
+  .course>div{gap:10px;padding:18px 16px}
+  .course-tag{font-size:12px;line-height:24px}
+  .course .find{width:100%;min-height:44px;font-size:15px}
+  .course-facts,.course-learn{gap:10px}
+  .course-facts li{padding:12px 16px}
+  .course-facts .ico{width:22px;height:22px}
+  .course-learn li{grid-template-columns:38px minmax(0,1fr);column-gap:12px;padding:14px 16px}
+  .course-learn span{width:38px;height:38px;border-radius:10px}
+  .course-learn p{margin-top:2px;font-size:14px}
+  .course-steps,.course-paths{margin-top:12px;padding:16px}
+  .course-steps ol{gap:8px}
+  .course-steps li{padding:10px 4px;gap:6px;font-size:13px;border-radius:12px}
+  .training .picks legend{font-size:15px}
+  .training .field input{min-height:44px}
+  .training .pick{min-height:44px;padding:8px 12px}
+  .training .pick input{min-height:0;width:19px;height:19px}
+
+  /* Footer: the office and the government links side by side */
+  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+  .footer .foot-grid{padding-block:32px 28px}
+  .foot-name p{font-size:14px}
+  .footer .social{gap:0 18px}
+  .footer .social svg{width:20px;height:20px}
+  .footer h3{margin-bottom:6px}
+  .footer dd{margin-bottom:8px}
+  .footer nav li a{min-height:34px;line-height:1.35}
+}
+/* Tamil on phones: the words are longer, so the letters are one step smaller and the cards a little wider */
+@media (max-width:40rem){
+  html[lang=ta]{--text:14px;--note:12px}
+  html[lang=ta] :is(.find,.app .get,.load-more,.section .more,#announcements .more){font-size:13px}
+  html[lang=ta] .hero .btn{padding-inline:6px;font-size:10.5px}
+  html[lang=ta] :is(.finder-start .find,.course .find,.complaint .load-more.send){font-size:14px}
+  html[lang=ta] .hero.hero p.place{font-size:14px}
+  html[lang=ta] .hero .figures dt{font-size:11.5px}
+  html[lang=ta] .row.init-cards>.init-card{--w:236px;--t:244px}
+  html[lang=ta] .init-card h3{margin-right:-28px;line-height:1.45}
+  html[lang=ta] .init-card .init-body{padding-right:48px}
+  html[lang=ta] .init-card .init-body p{font-size:11px;line-height:1.45}
+  html[lang=ta] .init-card :is(.at,.tag){font-size:10px}
+  html[lang=ta] .footer :is(h3,dd,nav li a){font-size:12px}
+  html[lang=ta] .footer dt{font-size:11.5px}
+  html[lang=ta] .field ::placeholder{font-size:14px}
+  html[lang=ta] .field select{font-size:16px;text-overflow:ellipsis}
+}
+/* The two Tamil banner buttons do not fit side by side here: one under the other, equally wide */
+@media (max-width:383px){
+  html[lang=ta] .hero .actions{display:grid;width:fit-content}
+  html[lang=ta] .hero .btn{padding-inline:10px;font-size:11px}
+}
+/* The smallest phones */
+@media (max-width:359px){
+  .name{display:block}
+  .who{gap:5px}
+  .face{width:30px;height:30px}
+  .small{right:calc(var(--side) + 36px);gap:5px}
+  .small .lang-switch.lang-switch{width:74px}
+  .small .lang-switch.lang-switch::before{width:34px;transform:translateX(34px)}
+  html[lang] .name b{font-size:11px}html[lang] .name small{font-size:10px}
+  html[lang=ta] .name b{font-size:10px}html[lang=ta] .name small{font-size:9px}
+  .hero .figures{gap:14px 22px;padding:14px}
+}
+/* The Tamil photo buttons need a full line each on phones */
+@media (max-width:40rem){html[lang=ta] .page-tools{grid-auto-flow:row}}

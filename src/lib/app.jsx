@@ -20,30 +20,43 @@ async function fromSupabase() {
   return {
     announcements: a.data.map(r => ({ id: r.slug, type: r.type, date: r.date, image: r.image_url, focus: r.focus, title: pair(r, 'title'), text: pair(r, 'text') })),
     videos: v.data.map(r => ({ id: r.slug, image: r.image_url, type: r.type, date: r.date, url: r.url || '', title: pair(r, 'title'), text: r.text_en ? pair(r, 'text') : null })),
-    initiatives: i.data.map((r, n) => ({ id: r.slug, image: r.image_url, open: n === 1, title: pair(r, 'title'), aim: pair(r, 'aim'), progress: pair(r, 'progress'), photos: r.photos?.length ? r.photos : [r.image_url] }))
+    initiatives: i.data.map(r => ({ id: r.slug, image: r.image_url, title: pair(r, 'title'), aim: pair(r, 'aim'), progress: pair(r, 'progress'), photos: r.photos?.length ? r.photos : [r.image_url] }))
   };
+}
+
+// Posts copied from the government's Instagram page by the sync-instagram function. Captions come in one language only.
+async function fromInstagram() {
+  const { data, error } = await supabase.from('instagram_posts').select('*').order('posted_at', { ascending: false }).limit(300);
+  if (error) throw error;
+  return data.map(r => {
+    const title = r.title ? [r.title, r.title] : ['Announcement from the Government of Tamil Nadu', 'தமிழ்நாடு அரசின் அறிவிப்பு'];
+    const date = new Date(r.posted_at).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+    return { id: r.id, date, image: r.image_url || '/assets/tn-emblem.svg', plain: !r.image_url, title, text: [r.body, r.body], link: r.permalink, video: r.is_video };
+  });
 }
 
 export function AppProvider({ children }) {
   const [lang, setLangState] = useState(load('lang') === 'ta' ? 'ta' : 'en');
-  const [size, setSizeState] = useState(['112.5', '125'].includes(load('size')) ? load('size') : '100');
   const [content, setContent] = useState({ announcements: local.announcements, videos: local.videos, initiatives: local.initiatives });
   const [toastMsg, setToastMsg] = useState(null);
   const timer = useRef();
 
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
-  useEffect(() => { document.documentElement.style.fontSize = size + '%'; }, [size]);
   useEffect(() => {
     if (!supabase) return;
-    fromSupabase().then(c => c.announcements.length && setContent(c)).catch(() => {});
+    // Each part falls back to the local content on its own if it is empty or cannot be reached
+    const put = c => setContent(old => ({ ...old, ...Object.fromEntries(Object.entries(c).filter(([, v]) => v.length)) }));
+    Promise.allSettled([fromSupabase(), fromInstagram()]).then(([own, insta]) => {
+      if (own.value) put(own.value);
+      if (insta.value) put({ announcements: insta.value });
+    });
   }, []);
 
   const setLang = l => { setLangState(l); save('lang', l); setToastMsg(null); };
-  const setSize = s => { setSizeState(s); save('size', s); };
   const t = (en, ta) => lang === 'ta' ? ta : en;
   const i = lang === 'ta' ? 1 : 0;
   const toast = useCallback(m => { setToastMsg(m); clearTimeout(timer.current); timer.current = setTimeout(() => setToastMsg(null), 3500); }, []);
   const fmtDate = iso => { const [y, m, d] = iso.split('-').map(Number); return d + ' ' + local.months[i][m - 1] + ' ' + y; };
 
-  return <Ctx.Provider value={{ lang, setLang, size, setSize, t, i, toast, toastMsg, fmtDate, ...content }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ lang, setLang, t, i, toast, toastMsg, fmtDate, ...content }}>{children}</Ctx.Provider>;
 }
