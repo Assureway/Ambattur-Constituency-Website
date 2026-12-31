@@ -2,9 +2,8 @@
 // Numbers were checked on 30 December 2026; `from` is where each one was found.
 
 // The address was confirmed on 30 December 2026 and the phone on 31 December 2026. The email is from the public MLA lists tnmla.in and
-// tamilnadudata.org, not from the office itself. Once the office has confirmed it, set emailConfirmed to true: "(to be confirmed)" then goes away.
+// tamilnadudata.org, not from the office itself.
 export const office = {
-  emailConfirmed: false,
   address: [
     'Villivakkam Panchayat Union Office, 4, Chennai - Thiruvallur High Road, Dobhi Colony, Kamarajapuram, Ambattur, Chennai, Tamil Nadu 600053',
     'வில்லிவாக்கம் ஊராட்சி ஒன்றிய அலுவலகம், 4, சென்னை - திருவள்ளூர் நெடுஞ்சாலை, டோபி காலனி, காமராஜபுரம், அம்பத்தூர், சென்னை, தமிழ்நாடு 600053'
@@ -46,25 +45,6 @@ export const helplines = [
       { name: ['Drug tip line: MANAS', 'போதைப்பொருள் தகவல்: மானஸ்'], note: ['Toll-free. What you tell stays confidential', 'கட்டணமில்லா எண். தகவல் இரகசியமாக வைக்கப்படும்'], phone: '1933', from: 'ncbmanas.gov.in' }
     ]
   }
-];
-
-// SAMPLE NAMES AND NUMBERS, invented to show the layout. Replace each line with the real person,
-// then set samplePeople to false: the notice goes away and the numbers can be tapped to call.
-export const samplePeople = true;
-export const people = [
-  { ward: 79, name: ['K. Senthil', 'கே. செந்தில்'], phone: '00000 00079' },
-  { ward: 80, name: ['R. Kavitha', 'ஆர். கவிதா'], phone: '00000 00080' },
-  { ward: 81, name: ['M. Arun', 'எம். அருண்'], phone: '00000 00081' },
-  { ward: 82, name: ['S. Meena', 'எஸ். மீனா'], phone: '00000 00082' },
-  { ward: 83, name: ['P. Karthik', 'பி. கார்த்திக்'], phone: '00000 00083' },
-  { ward: 84, name: ['V. Lakshmi', 'வி. லட்சுமி'], phone: '00000 00084' },
-  { ward: 85, name: ['D. Prakash', 'டி. பிரகாஷ்'], phone: '00000 00085' },
-  { ward: 86, name: ['A. Selvi', 'ஏ. செல்வி'], phone: '00000 00086' },
-  { ward: 87, name: ['N. Ramesh', 'என். ரமேஷ்'], phone: '00000 00087' },
-  { ward: 88, name: ['J. Divya', 'ஜே. திவ்யா'], phone: '00000 00088' },
-  { ward: 89, name: ['T. Mohan', 'டி. மோகன்'], phone: '00000 00089' },
-  { ward: 90, name: ['B. Revathi', 'பி. ரேவதி'], phone: '00000 00090' },
-  { ward: 93, name: ['G. Vignesh', 'ஜி. விக்னேஷ்'], phone: '00000 00093' }
 ];
 
 // '1860 425 1515' -> 'tel:18604251515'; ten-digit mobile numbers and Chennai numbers get the country code

@@ -194,15 +194,11 @@
   .facts dd{margin-bottom:12px}
   .contact-grid .facts{padding:18px 18px 6px}
   .contact section{margin-top:28px}
-  .contact .preview{font-size:13px}
   html[lang] .line-group h3{padding:10px 14px;font-size:15px}
   .line-group a{min-height:46px;padding:8px 14px}
-  :is(.line-group,.people) b{font-size:14px}
-  :is(.line-group,.people) small{font-size:12px}
-  .line-group strong,.people :is(strong,a){font-size:14px}
-  .people{gap:8px}
-  .people li{padding:8px 14px}
-  .people i{width:34px;height:34px;font-size:13px}
+  .line-group b{font-size:14px}
+  .line-group small{font-size:12px}
+  .line-group strong{font-size:14px}
   .contact-grid .map{min-height:280px;height:280px}
 
   .complaint section{padding:18px 16px;border-radius:18px}

@@ -63,7 +63,6 @@ html[lang=ta] .library .detail-sub{font-size:calc(19*var(--u))}
 .contact-grid .map{min-height:calc(416*var(--u))}
 
 .facts a{color:inherit;text-underline-offset:.25em;text-decoration-color:var(--gold);text-decoration-thickness:2px;overflow-wrap:anywhere}
-.tbc{padding:1px calc(8*var(--u));border-radius:99px;background:#F3E1E4;color:var(--maroon);font-size:calc(11.5*var(--u));font-weight:600;white-space:nowrap}
 .contact section{margin-top:calc(44*var(--u))}
 .lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(20*var(--u));align-items:start}
 .line-group{border:1px solid #EADFD9;border-radius:calc(18*var(--u));background:#fff;box-shadow:0 calc(6*var(--u)) calc(16*var(--u)) calc(-6*var(--u)) #2b040a40;overflow:hidden}
@@ -74,16 +73,12 @@ html[lang=ta] .line-group h3{font-size:calc(16*var(--u))}
 .line-group li+li a{border-top:1px solid #F0E5E6}
 .line-group a:hover{background:#FFF6DA}
 .line-group a:focus-visible{outline-offset:-3px}
-:is(.line-group,.people) b{display:block;font-size:calc(15*var(--u));font-weight:600}
-:is(.line-group,.people) small{display:block;margin-top:1px;font-size:calc(12.5*var(--u));color:var(--rose)}
-:is(.line-group strong,.people :is(strong,a)){flex:none;display:inline-flex;align-items:center;gap:calc(6*var(--u));font-size:calc(15*var(--u));font-weight:700;color:var(--maroon);white-space:nowrap;font-variant-numeric:tabular-nums;text-decoration:none}
-:is(.line-group,.people) .ico{width:calc(15*var(--u));height:calc(15*var(--u));stroke-width:2.2}
-.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(12*var(--u)) calc(20*var(--u));list-style:none;margin:0;padding:0}
-.people li{display:flex;align-items:center;gap:calc(12*var(--u));padding:calc(11*var(--u)) calc(16*var(--u));border:1px solid #EADFD9;border-radius:calc(14*var(--u));background:#fff}
-.people span{flex:1;min-width:0}
-.people i{flex:none;display:grid;place-items:center;width:calc(38*var(--u));height:calc(38*var(--u));border-radius:50%;background:#F3E1E4;color:var(--maroon);font-style:normal;font-weight:700;font-size:calc(14*var(--u))}
-@media (max-width:1199.98px){:is(.lines,.people){grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
-@media (max-width:48rem){:is(.lines,.people){grid-template-columns:minmax(0,1fr);gap:12px}}
+.line-group b{display:block;font-size:calc(15*var(--u));font-weight:600}
+.line-group small{display:block;margin-top:1px;font-size:calc(12.5*var(--u));color:var(--rose)}
+.line-group strong{flex:none;display:inline-flex;align-items:center;gap:calc(6*var(--u));font-size:calc(15*var(--u));font-weight:700;color:var(--maroon);white-space:nowrap;font-variant-numeric:tabular-nums;text-decoration:none}
+.line-group .ico{width:calc(15*var(--u));height:calc(15*var(--u));stroke-width:2.2}
+@media (max-width:1199.98px){.lines{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media (max-width:48rem){.lines{grid-template-columns:minmax(0,1fr);gap:12px}}
 
 /* Buttons. The main ones share the rule of .find in design.css */
 .load-more.load-more{display:flex;width:fit-content;margin:calc(40*var(--u)) auto 0;text-decoration:none}

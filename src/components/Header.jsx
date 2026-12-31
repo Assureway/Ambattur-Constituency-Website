@@ -31,7 +31,7 @@ export default function Header() {
       <div className="top">
         <Link className="who" to="/" aria-label={t('G. Balamurugan, MLA, Ambattur. Home', 'ஜி. பாலமுருகன், அம்பத்தூர் சட்டமன்ற உறுப்பினர். முகப்பு')}>
           <span className="face"><Photo size={160} src="/assets/nav-mla-balamurugan.jpg" alt="" /></span>
-          <span className="name"><b>{t('G. Balamurugan', 'ஜி. பாலமுருகன்')}</b><small>{t('MLA . Ambattur', 'ச.ம.உ . அம்பத்தூர்')}</small></span>
+          <span className="name"><b>{t('G. Balamurugan', 'ஜி. பாலமுருகன்')}</b><small>{t('Ambattur, MLA', 'அம்பத்தூர், ச.ம.உ')}</small></span>
         </Link>
         <div className={'pill' + (open ? ' open' : '')} id="menu">
           <nav aria-label="Main">
