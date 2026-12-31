@@ -1,3 +1,4 @@
+import Extras from '../components/Extras.jsx';
 import { useParams } from 'react-router-dom';
 import { useApp } from '../lib/app.jsx';
 import { embed } from '../lib/embed.js';
@@ -21,6 +22,7 @@ export default function VideoDetail() {
         {e.link && <p className="detail-text"><a href={e.link} target="_blank" rel="noopener">{t('Watch this video', 'இந்தக் காணொளியைக் காண்க')}</a></p>}
         {!v.url && <p className="detail-text">{t('This video has not been added yet.', 'இந்தக் காணொளி இன்னும் சேர்க்கப்படவில்லை.')}</p>}
         {v.text && <p className="detail-text">{v.text[i]}</p>}
+        <Extras list={v.extras} />
       </article></div></div>
     </>
   );

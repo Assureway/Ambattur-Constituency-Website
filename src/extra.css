@@ -276,3 +276,14 @@ html[lang=ta] .row.notices .text{font-size:.875rem;line-height:1.55}
 .footer .social a{display:inline-flex;align-items:center;gap:.55rem;min-height:2.75rem;font-weight:550}
 .social svg{width:1.6rem;height:1.6rem;fill:none;stroke:var(--yellow);stroke-width:1.8;stroke-linejoin:round}
 .social .dot{fill:var(--yellow);stroke:none}
+
+/* Extra details added by the admin */
+.extras{margin-top:1.4rem;display:grid;gap:.7rem}
+.extras>div{display:grid;grid-template-columns:minmax(8rem,14rem) 1fr;gap:.2rem 1rem;padding:.7rem 0;border-top:1px solid #0001}
+.extras dt{font-weight:650;color:var(--maroon)}
+.extras dd{margin:0;overflow-wrap:anywhere}
+.extras dd a{color:var(--maroon);text-underline-offset:.3em;text-decoration-color:var(--yellow);text-decoration-thickness:2px}
+.extras dd img{max-width:100%;max-height:20rem;border-radius:.6rem}
+@media(max-width:600px){.extras>div{grid-template-columns:1fr}}
+
+.scheme-ages{margin:.2rem 0 .6rem}

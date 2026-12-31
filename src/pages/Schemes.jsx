@@ -1,8 +1,9 @@
+import Extras from '../components/Extras.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useApp } from '../lib/app.jsx';
 import { Arrow, PageHead } from '../components/Common.jsx';
-import { ages, fits, link, own, people, schemes, situations, situationsFor } from '../data/schemes.js';
+import { ages, fits, link, own, people, situations, situationsFor } from '../data/schemes.js';
 import { canListen, hear, hush, say } from '../lib/speech.js';
 import { ageFrom, isFrom, saysNone, whoFrom } from '../lib/understand.js';
 
@@ -18,12 +19,13 @@ const icons = {
   work: 'M3 8h18v11H3zM8.5 8V5h7v3M3 13h18',
   home: 'M3.5 11.5 12 4l8.5 7.500M6 9.500V20h12V9.500M10 20v-5.500h4V20',
   travel: 'M4 5h16v12H4zM4 11h16M7 17v2.500M17 17v2.500M7.5 14h.01M16.5 14h.01',
+  other: 'M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z',
   papers: 'M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7',
   mic: 'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11v1a6.5 6.5 0 0 0 13 0v-1M12 18.500V22',
   check: 'M5 12.500l4.5 4.500L19 7.5',
   down: 'M6 9.500l6 6 6-6'
 };
-const Icon = ({ name }) => <svg className="ico" aria-hidden="true" viewBox="0 0 24 24"><path d={icons[name]} /></svg>;
+const Icon = ({ name }) => <svg className="ico" aria-hidden="true" viewBox="0 0 24 24"><path d={icons[name] || icons.other} /></svg>;
 
 // Talks the person through whatever has not been answered yet
 function VoiceGuide({ start }) {
@@ -166,6 +168,8 @@ function Card({ s, open }) {
         <summary><span className="kind-icon"><Icon name={s.kind} /></span><span><b>{s.name[i]}</b><span className="gives">{s.gives[i]}</span></span><Icon name="down" /></summary>
         <div className="scheme-body">
           <p>{s.text[i]}</p>
+          {(s.ageMin != null || s.ageMax != null) && <p className="scheme-ages"><b>{t('Ages', 'வயது')}:</b> {s.ageMax == null ? t(`${s.ageMin} and above`, `${s.ageMin} மற்றும் அதற்கு மேல்`) : s.ageMin == null ? t(`up to ${s.ageMax}`, `${s.ageMax} வரை`) : t(`${s.ageMin} to ${s.ageMax}`, `${s.ageMin} முதல் ${s.ageMax} வரை`)}</p>}
+          <Extras list={s.extras} />
           <h4>{t('Papers to keep ready', 'தயாராக வைக்க வேண்டிய ஆவணங்கள்')}</h4>
           <ul>{s.papers.map(p => <li key={p[0]}>{p[i]}</li>)}</ul>
         </div>
@@ -196,7 +200,7 @@ function Lists({ found, everyone, share }) {
 }
 
 export function SchemeResults() {
-  const { t, i, lang } = useApp();
+  const { t, i, lang, schemes } = useApp();
   const { state } = useLocation();
   const a = state?.a;
   const found = a?.who && a.age ? schemes.filter(s => fits(s, a)) : null;
@@ -217,7 +221,7 @@ export function SchemeResults() {
 }
 
 export function AllSchemes() {
-  const { t } = useApp();
+  const { t, schemes } = useApp();
   return (
     <>
       <PageHead title={t('All schemes', 'அனைத்துத் திட்டங்கள்')} parent="/schemes" />

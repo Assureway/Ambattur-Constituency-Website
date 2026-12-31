@@ -2,6 +2,7 @@ import { useParams } from 'react-router-dom';
 import { useApp } from '../lib/app.jsx';
 import { PageHead } from '../components/Common.jsx';
 import InitiativeCard from '../components/InitiativeCard.jsx';
+import Extras from '../components/Extras.jsx';
 import Photo from '../components/Photo.jsx';
 import Row from '../components/Row.jsx';
 import NotFound from './NotFound.jsx';
@@ -19,6 +20,7 @@ export default function InitiativeDetail() {
         <p className="detail-text">{x.aim[i]}</p>
         <h2 className="detail-sub">{t('Progress', 'முன்னேற்றம்')}</h2>
         <p className="detail-text">{x.progress[i]}</p>
+        <Extras list={x.extras} />
         <h2 className="detail-sub">{t('Photos', 'புகைப்படங்கள்')}</h2>
         <ul className="photos">{x.photos.map(p => <li key={p}><Photo src={p} alt="" loading="lazy" /></li>)}</ul>
       </article></div></div>

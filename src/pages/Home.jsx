@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../lib/app.jsx';
-import { APP_URL, slides, socials, stats, upcoming } from '../data/content.js';
+import { APP_URL, socials } from '../data/content.js';
+import { useSiteStats } from '../lib/figures.js';
 import NoticeCard, { NewsState, NoticeBlanks } from '../components/NoticeCard.jsx';
 import InitiativeCard from '../components/InitiativeCard.jsx';
 import Reveal from '../components/Reveal.jsx';
@@ -10,7 +11,7 @@ import VideoCard from '../components/VideoCard.jsx';
 import SchemeMap from '../components/SchemeMap.jsx';
 import { Arrow, useLines, words } from '../components/Common.jsx';
 import Photo from '../components/Photo.jsx';
-import { bannerPhoto } from '../lib/media.js';
+import { bannerPhoto, bannerSrc } from '../lib/media.js';
 import { useTurns } from '../lib/turns.js';
 
 // The newest posts on the home page: four at a time on a computer, the rest with the arrows
@@ -25,6 +26,7 @@ const still = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 // The figures count up from 0 when the banner is first seen
 function Figures({ run }) {
   const { t } = useApp();
+  const stats = useSiteStats();
   const [part, setPart] = useState(0); // 0 at the start, 1 when the full number is reached
   useEffect(() => {
     if (!run) return;
@@ -40,7 +42,7 @@ function Figures({ run }) {
     return () => cancelAnimationFrame(id);
   }, [run]);
   const count = n => <><span aria-hidden="true">{num(Math.round(n * part))}</span><span className="unseen">{num(n)}</span></>;
-  const pct = Math.round(stats.resolved / stats.registered * 100);
+  const pct = stats.registered ? Math.round(stats.resolved / stats.registered * 100) : 0;
   return (
     <dl className="figures">
       <div><dt>{t('Complaints registered', 'பதிவான புகார்கள்')}</dt><dd>{count(stats.registered)}</dd></div>
@@ -87,12 +89,14 @@ function Socials() {
 }
 
 function Hero() {
-  const { t, lang } = useApp();
+  const { t, lang, slides } = useApp();
   const box = useRef();
   const run = useStart(box);
   const copy = useLines([run, lang]);
   const [{ on, out }, setAt] = useState({ on: 0, out: -1 });
   const [state, setState] = useState({}); // photo number -> 'ok' once it can be shown, 'bad' if it cannot be loaded
+  // The photos can change once the admin's list arrives: start again from the first
+  useEffect(() => { setAt({ on: 0, out: -1 }); setState({}); }, [slides]);
   const mark = (k, v) => setState(old => ({ ...old, [k]: v }));
   const next = slides.map((_, k) => (on + 1 + k) % slides.length).find(k => state[k] !== 'bad');
   const ready = next !== on && state[next] === 'ok';
@@ -109,7 +113,7 @@ function Hero() {
       <div className="slides" aria-hidden="true">{slides.map((s, k) => (
         <div key={k} className={'slide' + (s.tall ? ' tall' : '') + (s.zoom ? ' zoom' : '') + (k === on ? ' on' : k === out ? ' out' : '')}>
           {/* Each photo is fetched one turn before it is needed, and dropped after it has left */}
-          {state[k] !== 'bad' && (k === on || k === out || k === next) && <img {...bannerPhoto(s.file)} alt=""
+          {state[k] !== 'bad' && (k === on || k === out || k === next) && <img {...(s.url ? bannerSrc(s.url) : bannerPhoto(s.file))} alt=""
             onLoad={e => e.target.decode().then(() => mark(k, 'ok'), () => mark(k, 'bad'))} onError={() => mark(k, 'bad')} />}
         </div>))}</div>
       <div className="wrap hero-in">
@@ -144,7 +148,7 @@ function Announcements() {
 }
 
 function Initiatives() {
-  const { t, i, initiatives } = useApp();
+  const { t, i, initiatives, upcoming } = useApp();
   const [cards, at] = useTurns(initiatives.map(x => x.photos.length), CARD_PHOTO_MS);
   return (
     <section className="section initiatives" id="initiatives">

@@ -1,3 +1,4 @@
+import Extras from '../components/Extras.jsx';
 import { useParams } from 'react-router-dom';
 import { useApp } from '../lib/app.jsx';
 import { PageHead } from '../components/Common.jsx';
@@ -26,6 +27,7 @@ export default function AnnouncementDetail() {
         <div>
         <p className="meta"><time dateTime={a.date}>{fmtDate(a.date)}</time><span>@tndipr</span></p>
         {a.text[i] && <p className="detail-text">{a.text[i]}</p>}
+        <Extras list={a.extras} />
         {a.link && <p className="detail-text"><a href={a.link} target="_blank" rel="noopener">{a.video ? t('Watch the video on Instagram', 'காணொளியை Instagram-இல் காண்க') : t('View the original post on Instagram', 'மூலப் பதிவை Instagram-இல் காண்க')}</a></p>}
         </div>
       </article>
