@@ -65,9 +65,9 @@ export default function Announcements() {
               </button>
               <div className="ad-cbody"><b>{x.title}</b><small>{fmtDate(x.date)} · Added here</small></div>
               <div className="ad-cactions">
-                <button className="ad-btn small ghost" onClick={() => setEdit({ own: x.row })}>Edit</button>
-                <button className="ad-btn small ghost" onClick={() => toggle(x.row)}>{x.row.published ? 'Unpublish' : 'Publish'}</button>
-                <button className="ad-btn small danger" onClick={() => del(x.row)}>Delete</button>
+                <button className="ad-btn sm ghost" onClick={() => setEdit({ own: x.row })}>Edit</button>
+                <button className="ad-btn sm ghost" onClick={() => toggle(x.row)}>{x.row.published ? 'Unpublish' : 'Publish'}</button>
+                <button className="ad-btn sm danger" onClick={() => del(x.row)}>Delete</button>
               </div>
             </li>
           ))}

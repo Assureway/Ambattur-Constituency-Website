@@ -71,10 +71,10 @@ export default function ContactDetails() {
                 <input placeholder="Phone number" value={x.phone} onChange={e => item(gi, n, { phone: e.target.value })} />
               </div>
             ))}
-            <button type="button" className="ad-btn small ghost" onClick={() => group(gi, { items: [...g.items, { name_en: '', name_ta: '', note_en: '', note_ta: '', phone: '' }] })}>+ Add a number</button>
+            <button type="button" className="ad-btn sm ghost" onClick={() => group(gi, { items: [...g.items, { name_en: '', name_ta: '', note_en: '', note_ta: '', phone: '' }] })}>+ Add a number</button>
           </fieldset>
         ))}
-        <button type="button" className="ad-btn small ghost" onClick={() => set('helplines', [...v.helplines, { title_en: '', title_ta: '', urgent: false, items: [{ name_en: '', name_ta: '', note_en: '', note_ta: '', phone: '' }] }])}>+ Add a group</button>
+        <button type="button" className="ad-btn sm ghost" onClick={() => set('helplines', [...v.helplines, { title_en: '', title_ta: '', urgent: false, items: [{ name_en: '', name_ta: '', note_en: '', note_ta: '', phone: '' }] }])}>+ Add a group</button>
 
         {msg && <p className={/Saved/.test(msg) ? 'ad-muted' : 'ad-err'} role="status">{msg}</p>}
         <div className="ad-actions"><button className="ad-btn" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button></div>

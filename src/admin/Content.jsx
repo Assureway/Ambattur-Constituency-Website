@@ -33,9 +33,9 @@ function SchemeCard({ r, cfg, onEdit, onToggle, onDelete }) {
         </div>
       </div>
       <div className="ad-cactions">
-        <button className="ad-btn small ghost" onClick={onEdit}>Edit</button>
-        <button className="ad-btn small ghost" onClick={onToggle}>{r.published ? 'Unpublish' : 'Publish'}</button>
-        <button className="ad-btn small danger" onClick={onDelete} aria-label={'Delete ' + r.name_en}>Delete</button>
+        <button className="ad-btn sm ghost" onClick={onEdit}>Edit</button>
+        <button className="ad-btn sm ghost" onClick={onToggle}>{r.published ? 'Unpublish' : 'Publish'}</button>
+        <button className="ad-btn sm danger" onClick={onDelete} aria-label={'Delete ' + r.name_en}>Delete</button>
       </div>
     </li>
   );
@@ -183,7 +183,7 @@ function Extras({ value, onChange }) {
         </div>
       ))}
       {err && <small className="ad-err">{err}</small>}
-      <button type="button" className="ad-btn small ghost" onClick={() => onChange([...list, { type: 'text', label_en: '', label_ta: '', value_en: '', value_ta: '' }])}>+ Add a detail</button>
+      <button type="button" className="ad-btn sm ghost" onClick={() => onChange([...list, { type: 'text', label_en: '', label_ta: '', value_en: '', value_ta: '' }])}>+ Add a detail</button>
     </div>
   );
 }
@@ -218,7 +218,7 @@ function OwnItems({ list, onAdd, onRemove }) {
       {list.length > 0 && <div className="ad-tags">{list.map(x => <span key={x}>{x} <button type="button" className="ad-link" onClick={() => onRemove(x)} aria-label={'Remove ' + x}>×</button></span>)}</div>}
       <div className="ad-ownadd">
         <input type="text" placeholder="Other: type your own" aria-label="Add your own" value={text} onChange={e => setText(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); add(); } }} />
-        <button type="button" className="ad-btn small ghost" onClick={add}>Add</button>
+        <button type="button" className="ad-btn sm ghost" onClick={add}>Add</button>
       </div>
     </div>
   );
@@ -383,9 +383,9 @@ export default function Content() {
                   <small>{cfg.listMeta(r)}</small>
                 </div>
                 <div className="ad-cactions">
-                  <button className="ad-btn small ghost" onClick={() => setEdit(r)}>Edit</button>
-                  <button className="ad-btn small ghost" onClick={() => toggle(r)}>{r.published ? 'Unpublish' : 'Publish'}</button>
-                  <button className="ad-btn small danger" onClick={() => del(r)} aria-label={'Delete ' + title(r)}>{fromYT(r) ? 'Remove' : 'Delete'}</button>
+                  <button className="ad-btn sm ghost" onClick={() => setEdit(r)}>Edit</button>
+                  <button className="ad-btn sm ghost" onClick={() => toggle(r)}>{r.published ? 'Unpublish' : 'Publish'}</button>
+                  <button className="ad-btn sm danger" onClick={() => del(r)} aria-label={'Delete ' + title(r)}>{fromYT(r) ? 'Remove' : 'Delete'}</button>
                 </div>
               </li>
             );

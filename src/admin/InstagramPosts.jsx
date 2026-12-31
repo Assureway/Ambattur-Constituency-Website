@@ -88,10 +88,10 @@ export function PostCard({ x, onEdit, onHide }) {
       </button>
       <div className="ad-cbody"><b>{first(x.title) || first(x.body).slice(0, 90) || 'Instagram post'}</b><small>{dmy(x.date)} · Instagram</small></div>
       <div className="ad-cactions">
-        <button className="ad-btn small ghost" onClick={onEdit}>Edit</button>
-        <a className="ad-btn small ghost" href={x.link} target="_blank" rel="noopener">View</a>
-        {x.hidden ? <button className="ad-btn small ghost" onClick={() => onHide(false)}>Restore</button>
-          : <button className="ad-btn small danger" onClick={() => confirm('Remove this post from the website? It stays on Instagram, and you can restore it.') && onHide(true)}>Remove</button>}
+        <button className="ad-btn sm ghost" onClick={onEdit}>Edit</button>
+        <a className="ad-btn sm ghost" href={x.link} target="_blank" rel="noopener">View</a>
+        {x.hidden ? <button className="ad-btn sm ghost" onClick={() => onHide(false)}>Restore</button>
+          : <button className="ad-btn sm danger" onClick={() => confirm('Remove this post from the website? It stays on Instagram, and you can restore it.') && onHide(true)}>Remove</button>}
       </div>
     </li>
   );

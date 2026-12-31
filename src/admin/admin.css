@@ -129,9 +129,12 @@
 @media (max-width:75rem){.ad-cols{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:48rem){
   .ad{grid-template-columns:minmax(0,1fr)}
-  .ad-side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding:.75rem 1rem}
-  .ad-side nav{flex-direction:row;flex-wrap:wrap}.ad-navhead{display:none}
-  .ad-user{margin:0;flex-direction:row;gap:.8rem;align-items:center;flex-wrap:wrap}
+  .ad-side{position:sticky;top:0;z-index:30;height:auto;max-height:100vh;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;padding:.6rem 1rem}
+  .ad-side nav,.ad-side .ad-user{display:none;flex:1 1 100%}
+  .ad-side.open nav,.ad-side.open .ad-user{display:flex}
+  .ad-side nav{flex-direction:column}.ad-navhead{display:none}
+  .ad-user{margin:0;flex-direction:column;gap:.8rem;align-items:stretch}
+  .ad-side .ad-menu{display:inline-flex}
   .ad-table thead{display:none}.ad-table tr{display:block;border-top:1px solid var(--line);padding:.4rem 0}.ad-table td{display:block;border:0;padding:.2rem 1rem}
   .ad-table td[data-l]::before{content:attr(data-l) ": ";color:var(--mut);font-size:.8rem}
   .ad-dl{grid-template-columns:minmax(0,1fr)}
@@ -190,7 +193,7 @@
 .ad-cbody{display:flex;flex-direction:column;gap:.25rem;padding:.9rem 1rem .6rem;flex:1}
 .ad-cbody b{font-weight:650;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ad-cactions{display:flex;gap:.45rem;padding:.4rem 1rem 1rem;flex-wrap:wrap}
-.ad-btn.small{padding:.3rem .75rem;font-size:.85rem;border-radius:.5rem;box-shadow:none}
+.ad-btn.sm{padding:.3rem .75rem;font-size:.85rem;border-radius:.5rem;box-shadow:none}
 .ad-btn.danger{background:#fff;color:var(--bad)!important;border-color:#e6b9b5;margin-left:auto}.ad-btn.danger:hover{background:#fdeceb}
 .ad-skel.tall{height:15rem}
 
@@ -342,3 +345,13 @@
 .ad-two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 .ad-rowbtns{display:flex;gap:.9rem}
 @media(max-width:640px){.ad-two{grid-template-columns:1fr}}
+
+/* The Menu button only exists on a phone */
+.ad-menu{display:none;font:inherit;font-weight:650;color:#fff;background:#ffffff1c;border:1px solid #ffffff3a;border-radius:.6rem;padding:.45rem 1rem;cursor:pointer}
+@media (max-width:48rem){.ad-side{overflow:auto}.ad-brand{padding:.1rem .2rem}}
+
+/* With the sidebar beside it, the complaints table needs more room than a small laptop or tablet has: show each complaint as a stacked row */
+@media (max-width:75rem){
+  .ad-table thead{display:none}.ad-table tr{display:block;border-top:1px solid var(--line);padding:.4rem 0}.ad-table td{display:block;border:0;padding:.2rem 1rem}
+  .ad-table td[data-l]::before{content:attr(data-l) ": ";color:var(--mut);font-size:.8rem}
+}

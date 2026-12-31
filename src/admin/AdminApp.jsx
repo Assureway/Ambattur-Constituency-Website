@@ -1,6 +1,6 @@
 import { A } from '../lib/host.js';
 import { useEffect, useState } from 'react';
-import { NavLink, Navigate, Route, Routes, Link } from 'react-router-dom';
+import { NavLink, Navigate, Route, Routes, Link, useLocation } from 'react-router-dom';
 import { supabase } from '../lib/supabase.js';
 import { pic, signIn, signOut, tokenStatus, useAdmin, useTokenDate } from '../lib/admin.js';
 import Content, { sections } from './Content.jsx';
@@ -82,6 +82,9 @@ function TokenBanner() {
 
 export default function AdminApp() {
   const { loading, session, admin } = useAdmin();
+  // On a phone the menu is closed until asked for, and closes again when a page is chosen
+  const [menu, setMenu] = useState(false), here = useLocation().pathname;
+  useEffect(() => setMenu(false), [here]);
   useEffect(() => {
     document.title = 'Admin | Ambattur Constituency';
     const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex,nofollow';
@@ -96,7 +99,7 @@ export default function AdminApp() {
 
   return (
     <div className="ad">
-      <aside className="ad-side">
+      <aside className={'ad-side' + (menu ? ' open' : '')}>
         <Link to={A()} className="ad-brand">
           <span className="ad-faces" aria-hidden="true">
             <img src={pic("/assets/nav-mla-balamurugan.jpg", 160)} alt="" onError={e => { e.currentTarget.style.display = 'none'; }} />
@@ -104,7 +107,8 @@ export default function AdminApp() {
           </span>
           <span>Ambattur<small>Admin</small></span>
         </Link>
-        <nav aria-label="Admin">
+        <button type="button" className="ad-menu" aria-expanded={menu} aria-controls="ad-nav" onClick={() => setMenu(m => !m)}>{menu ? 'Close' : 'Menu'}</button>
+        <nav aria-label="Admin" id="ad-nav">
           <NavLink to={A()} end><Icon n="home" />Overview</NavLink>
           <NavLink to={A('/complaints')}><Icon n="inbox" />Complaints</NavLink>
           <span className="ad-navhead">Website</span>
