@@ -89,10 +89,9 @@ export const sections = {
   },
   banner: {
     label: 'Home photos', icon: 'camera', table: 'banner_photos', order: ['sort', true], blank: { kind: 'person', sort: 0, tall: false, zoom: false },
-    listTitle: 'label', listMeta: r => (r.kind === 'person' ? 'MLA and leaders' : 'The area') + ' · Order ' + r.sort,
+    listTitle: 'label', titleOf: r => r.kind === 'person' ? 'Photo of the MLA and leaders' : 'Photo of the area', listMeta: r => 'Order ' + r.sort,
     fields: [
       { k: 'image_url', label: 'Photo', type: 'image', required: true, hint: 'A wide photo, at least 1600 pixels across, looks best' },
-      T('label', 'Name (only you see this)', { required: true }),
       { k: 'kind', label: 'Shows', type: 'choice', required: true, hint: 'The banner shows one photo of the MLA and leaders, then one of the area, and so on', options: [['person', 'MLA and leaders'], ['place', 'The area']] },
       { k: 'tall', label: 'This is an upright photo', type: 'check', hint: 'Tick if the photo is taller than it is wide' },
       { k: 'zoom', label: 'Zoom in to hide a white border', type: 'check' },
@@ -336,6 +335,7 @@ export default function Content() {
   }, [cfg]);
   useEffect(() => { setEdit(null); setShow('all'); setQ(''); load(); }, [section, load]);
   if (!cfg) return <Navigate to={A()} replace />;
+  const title = r => cfg.titleOf ? cfg.titleOf(r) : r[cfg.listTitle];
 
   const toggle = async r => {
     const { error } = await supabase.from(cfg.table).update({ published: !r.published }).eq('id', r.id);
@@ -345,11 +345,11 @@ export default function Content() {
   const fromYT = r => cfg.table === 'videos' && String(r.slug).startsWith('yt-');
   const del = async r => {
     if (fromYT(r)) {
-      if (!confirm(`Remove "${r[cfg.listTitle]}" from the website? It stays on YouTube, and you can publish it again from Drafts.`)) return;
+      if (!confirm(`Remove "${title(r)}" from the website? It stays on YouTube, and you can publish it again from Drafts.`)) return;
       const { error } = await supabase.from(cfg.table).update({ published: false }).eq('id', r.id);
       return error ? setErr(error.message) : load();
     }
-    if (!confirm(`Delete "${r[cfg.listTitle]}"? This cannot be undone.`)) return;
+    if (!confirm(`Delete "${title(r)}"? This cannot be undone.`)) return;
     const { error } = await supabase.from(cfg.table).delete().eq('id', r.id);
     if (error) setErr(error.message); else load();
   };
@@ -374,18 +374,18 @@ export default function Content() {
             const pic = thumb(r);
             return (
               <li key={r.id} className={'ad-ccard' + (r.published ? '' : ' is-draft')}>
-                <button className="ad-cthumb" onClick={() => setEdit(r)} aria-label={'Edit ' + r[cfg.listTitle]}>
+                <button className="ad-cthumb" onClick={() => setEdit(r)} aria-label={'Edit ' + title(r)}>
                   <Pic src={pic} icon={cfg.icon} />
                   <span className={'ad-pill ' + (r.published ? 'is-on' : 'draft')}>{r.published ? 'Published' : 'Draft'}</span>
                 </button>
                 <div className="ad-cbody">
-                  <b>{r[cfg.listTitle]}</b>
+                  <b>{title(r)}</b>
                   <small>{cfg.listMeta(r)}</small>
                 </div>
                 <div className="ad-cactions">
                   <button className="ad-btn small ghost" onClick={() => setEdit(r)}>Edit</button>
                   <button className="ad-btn small ghost" onClick={() => toggle(r)}>{r.published ? 'Unpublish' : 'Publish'}</button>
-                  <button className="ad-btn small danger" onClick={() => del(r)} aria-label={'Delete ' + r[cfg.listTitle]}>{fromYT(r) ? 'Remove' : 'Delete'}</button>
+                  <button className="ad-btn small danger" onClick={() => del(r)} aria-label={'Delete ' + title(r)}>{fromYT(r) ? 'Remove' : 'Delete'}</button>
                 </div>
               </li>
             );

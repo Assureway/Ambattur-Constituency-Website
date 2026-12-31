@@ -34,6 +34,10 @@ export default function Dashboard({ email }) {
         data.forEach(c => { by[current(c)]++; });
         const content = {};
         for (const t of ['announcements', 'videos', 'initiatives']) content[t] = [await count(t, true), await count(t, false)];
+        // On the website, announcements are the Instagram posts that have not been removed, plus the published ones added by hand
+        const [posts, hidden] = await Promise.all([supabase.from('instagram_posts').select('id').limit(300), supabase.from('instagram_edits').select('post_id').eq('hidden', true)]);
+        const off = new Set((hidden.data || []).map(x => x.post_id));
+        content.announcements[0] += (posts.data || []).filter(x => !off.has(x.id)).length;
         setD({ by, total: data.length, recent: data.slice(0, 6), content });
       } catch (e) { setErr(e.message || 'Could not load'); }
     })();
