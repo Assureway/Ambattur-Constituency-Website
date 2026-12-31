@@ -6,6 +6,7 @@ import { pic, signIn, signOut, tokenStatus, useAdmin, useTokenDate } from '../li
 import Content, { sections } from './Content.jsx';
 import Announcements from './Announcements.jsx';
 import ContactDetails from './ContactDetails.jsx';
+import InstagramToken from './InstagramToken.jsx';
 import Complaints from './Complaints.jsx';
 import Dashboard from './Dashboard.jsx';
 import Icon from './Icons.jsx';
@@ -75,7 +76,7 @@ function TokenBanner() {
       ? `The Instagram access token is ${s.days} days old and has expired. New posts are not being copied. Renew it now.`
       : `The Instagram access token is ${s.days} days old and expires in ${s.left} day${s.left === 1 ? '' : 's'}. Renew it soon.`;
   return <div className={'ad-banner ' + (s.level === 'warn' ? 'warn' : s.level === 'expired' ? 'bad' : 'info')} role="alert">
-    <span>{text}</span><Link to={A('/announcements')}>Open Announcements</Link>
+    <span>{text}</span><Link to={A('/instagram')}>Open Instagram token</Link>
   </div>;
 }
 
@@ -130,6 +131,7 @@ export default function AdminApp() {
           <Route path="complaints" element={<Complaints />} />
           <Route path="announcements" element={<Announcements />} />
           <Route path="contact" element={<ContactDetails />} />
+          <Route path="instagram" element={<InstagramToken />} />
           <Route path=":section" element={<Content />} />
           <Route path="*" element={<Navigate to={A()} replace />} />
         </Routes>

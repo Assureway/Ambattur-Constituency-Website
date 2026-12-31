@@ -96,8 +96,8 @@ export default function Dashboard({ email }) {
 
         <div className="ad-stack">
           <section aria-labelledby="h-t">
-            <div className="ad-sec"><h2 id="h-t">Instagram token</h2><Link to={A('/announcements')}>Manage</Link></div>
-            <Link to={A('/announcements')} className={'ad-token-card ' + s.level}>
+            <div className="ad-sec"><h2 id="h-t">Instagram token</h2><Link to={A('/instagram')}>Manage</Link></div>
+            <Link to={A('/instagram')} className={'ad-token-card ' + s.level}>
               <span className="ad-ico"><Icon n="clock" /></span>
               <div>
                 <b>{s.days === null ? 'Not recorded yet' : s.left <= 0 ? 'Expired' : `${s.left} days left`}</b>

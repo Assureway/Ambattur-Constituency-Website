@@ -3,8 +3,6 @@ import { supabase } from '../lib/supabase.js';
 import { uploadPhoto } from '../lib/admin.js';
 import Icon from './Icons.jsx';
 import { Editor, Pic, sections } from './Content.jsx';
-import TokenCard from './Instagram.jsx';
-import { tokenStatus, useTokenDate } from '../lib/admin.js';
 import { PostCard, PostEditor, first, joinPosts, setHidden as hide } from './InstagramPosts.jsx';
 
 // The website's announcements are the government's Instagram posts plus the ones added here.
@@ -14,7 +12,6 @@ const cfg = sections.announcements;
 const fmtDate = d => d ? new Date(d + 'T00:00:00+05:30').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
 
 export default function Announcements() {
-  const token = useTokenDate(), ts = tokenStatus(token.value);
   const [own, setOwn] = useState(null), [posts, setPosts] = useState(null), [edits, setEdits] = useState({});
   const [edit, setEdit] = useState(null), [err, setErr] = useState(''), [show, setShow] = useState('all');
   const load = useCallback(async () => {
@@ -57,10 +54,6 @@ export default function Announcements() {
       <div className="ad-head"><h1>Announcements</h1><button className="ad-btn" onClick={() => setEdit({ own: { ...cfg.blank, published: false } })}>Add new</button></div>
       <p className="ad-note">The website shows the government's Instagram posts together with the announcements you add here, newest first. You can change the text or banner of an Instagram post, or remove it from the website. Removing does not delete it on Instagram.</p>
       {err && <p className="ad-err">{err}</p>}
-      <details className={'ad-card ad-acc ad-tokenbox ' + ts.level} open={ts.level !== 'ok' && ts.level !== undefined}>
-        <summary>Instagram connection · {ts.days === null ? 'renewal date not recorded' : ts.left <= 0 ? 'token expired' : `token has ${ts.left} day${ts.left === 1 ? '' : 's'} left`}</summary>
-        <div className="ad-tokeninner"><TokenCard /></div>
-      </details>
       {tabs && <div className="ad-tabs" role="group" aria-label="Show">{tabs.map(([k, t, n]) => <button key={k} aria-pressed={show === k} onClick={() => setShow(k)}>{t} <span>{n}</span></button>)}</div>}
       {!list ? <div className="ad-cards">{[0, 1, 2].map(n => <div key={n} className="ad-skel tall" />)}</div> : list.length === 0 ? <p className="ad-muted">Nothing here.</p> : (
         <ul className="ad-cards">
