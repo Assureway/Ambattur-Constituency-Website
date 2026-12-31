@@ -1,3 +1,4 @@
+import { A } from '../lib/host.js';
 import { useEffect, useState } from 'react';
 import { NavLink, Navigate, Route, Routes, Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase.js';
@@ -73,7 +74,7 @@ function TokenBanner() {
       ? `The Instagram access token is ${s.days} days old and has expired. New posts are not being copied. Renew it now.`
       : `The Instagram access token is ${s.days} days old and expires in ${s.left} day${s.left === 1 ? '' : 's'}. Renew it soon.`;
   return <div className={'ad-banner ' + (s.level === 'warn' ? 'warn' : s.level === 'expired' ? 'bad' : 'info')} role="alert">
-    <span>{text}</span><Link to="/admin/announcements">Open Announcements</Link>
+    <span>{text}</span><Link to={A('/announcements')}>Open Announcements</Link>
   </div>;
 }
 
@@ -94,7 +95,7 @@ export default function AdminApp() {
   return (
     <div className="ad">
       <aside className="ad-side">
-        <Link to="/admin" className="ad-brand">
+        <Link to={A()} className="ad-brand">
           <span className="ad-faces" aria-hidden="true">
             <img src={pic("/assets/nav-mla-balamurugan.jpg", 160)} alt="" onError={e => { e.currentTarget.style.display = 'none'; }} />
             <img src={pic("/assets/nav-cm-vijay.jpg", 160)} alt="" onError={e => { e.currentTarget.style.display = 'none'; }} />
@@ -102,10 +103,10 @@ export default function AdminApp() {
           <span>Ambattur<small>Admin</small></span>
         </Link>
         <nav aria-label="Admin">
-          <NavLink to="/admin" end><Icon n="home" />Overview</NavLink>
-          <NavLink to="/admin/complaints"><Icon n="inbox" />Complaints</NavLink>
+          <NavLink to={A()} end><Icon n="home" />Overview</NavLink>
+          <NavLink to={A('/complaints')}><Icon n="inbox" />Complaints</NavLink>
           <span className="ad-navhead">Website</span>
-          {Object.entries(sections).map(([k, c]) => <NavLink key={k} to={'/admin/' + k}><Icon n={c.icon} />{c.label}</NavLink>)}
+          {Object.entries(sections).map(([k, c]) => <NavLink key={k} to={A('/' + k)}><Icon n={c.icon} />{c.label}</NavLink>)}
         </nav>
         <div className="ad-user">
           <div className="ad-who">
@@ -127,7 +128,7 @@ export default function AdminApp() {
           <Route path="complaints" element={<Complaints />} />
           <Route path="announcements" element={<Announcements />} />
           <Route path=":section" element={<Content />} />
-          <Route path="*" element={<Navigate to="/admin" replace />} />
+          <Route path="*" element={<Navigate to={A()} replace />} />
         </Routes>
       </main>
     </div>

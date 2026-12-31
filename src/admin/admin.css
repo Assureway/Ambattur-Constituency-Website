@@ -250,7 +250,7 @@
   background:radial-gradient(circle at 15% 10%,#a3162a 0,#6d0b18 38%,#3a060c 100%)}
 .ad-auth-brand::before,.ad-auth-brand::after{content:"";position:absolute;border-radius:50%;border:1px solid #ffffff1f;pointer-events:none}
 .ad-auth-brand::before{width:34rem;height:34rem;right:-12rem;top:-10rem}.ad-auth-brand::after{width:22rem;height:22rem;left:-8rem;bottom:-9rem}
-.ad-auth-emblem{position:absolute;top:clamp(1.5rem,4vw,3rem);left:clamp(2rem,6vw,5rem);width:4.2rem;height:4.2rem;filter:drop-shadow(0 2px 8px #0005)}
+.ad-auth-emblem{position:absolute;top:clamp(1rem,2.5vw,1.75rem);left:clamp(1.25rem,3vw,2.25rem);width:4.2rem;height:4.2rem;filter:drop-shadow(0 2px 8px #0005)}
 .ad-auth-faces{display:flex;margin:.4rem 0 1.4rem}
 .ad-auth-faces img{width:5.2rem;height:5.2rem;border-radius:50%;object-fit:cover;object-position:50% 20%;border:3px solid var(--gold);background:#fff;box-shadow:0 6px 18px #0005}
 .ad-auth-faces img+img{margin-left:-1.1rem}

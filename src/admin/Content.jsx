@@ -1,3 +1,4 @@
+import { A } from '../lib/host.js';
 import { useCallback, useEffect, useState } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase.js';
@@ -334,7 +335,7 @@ export default function Content() {
     if (error) setErr(error.message); else { setErr(''); setRows(data); }
   }, [cfg]);
   useEffect(() => { setEdit(null); setShow('all'); setQ(''); load(); }, [section, load]);
-  if (!cfg) return <Navigate to="/admin" replace />;
+  if (!cfg) return <Navigate to={A()} replace />;
 
   const toggle = async r => {
     const { error } = await supabase.from(cfg.table).update({ published: !r.published }).eq('id', r.id);

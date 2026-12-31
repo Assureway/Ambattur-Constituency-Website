@@ -1,3 +1,4 @@
+import { A } from '../lib/host.js';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase.js';
@@ -50,12 +51,12 @@ export default function Dashboard({ email }) {
           <h1>{hello}{name ? `, ${name}` : ''}</h1>
           <p className="ad-muted">Here is what needs attention on the Ambattur Constituency website today.</p>
         </div>
-        <Link className="ad-btn" to="/admin/announcements"><Icon n="plus" size={18} /> New announcement</Link>
+        <Link className="ad-btn" to={A('/announcements')}><Icon n="plus" size={18} /> New announcement</Link>
       </header>
       {err && <p className="ad-err">{err}</p>}
 
       <section aria-labelledby="h-c">
-        <div className="ad-sec"><h2 id="h-c">Complaints</h2><Link to="/admin/complaints">View all</Link></div>
+        <div className="ad-sec"><h2 id="h-c">Complaints</h2><Link to={A('/complaints')}>View all</Link></div>
         <div className="ad-stats three">
           <div className="ad-stat static st-received">
             <span className="ad-ico"><Icon n="inbox" /></span>
@@ -79,7 +80,7 @@ export default function Dashboard({ email }) {
             <ul className="ad-list">
               {d.recent.map(c => (
                 <li key={c.id}>
-                  <Link to={'/admin/complaints?open=' + c.id}>
+                  <Link to={A('/complaints?open=' + c.id)}>
                     <span className="ad-list-main"><b>{about(c)}</b><small>{c.ticket_id}{c.ward ? ` · Ward ${c.ward}` : ''}{c.name ? ` · ${c.name}` : ''}</small></span>
                     <span className="ad-list-side"><span className={'ad-pill st-' + current(c)}>{label(current(c))}</span><small>{fmtDate(c.created_at)}</small></span>
                   </Link>
@@ -91,8 +92,8 @@ export default function Dashboard({ email }) {
 
         <div className="ad-stack">
           <section aria-labelledby="h-t">
-            <div className="ad-sec"><h2 id="h-t">Instagram token</h2><Link to="/admin/announcements">Manage</Link></div>
-            <Link to="/admin/announcements" className={'ad-token-card ' + s.level}>
+            <div className="ad-sec"><h2 id="h-t">Instagram token</h2><Link to={A('/announcements')}>Manage</Link></div>
+            <Link to={A('/announcements')} className={'ad-token-card ' + s.level}>
               <span className="ad-ico"><Icon n="clock" /></span>
               <div>
                 <b>{s.days === null ? 'Not recorded yet' : s.left <= 0 ? 'Expired' : `${s.left} days left`}</b>
@@ -106,7 +107,7 @@ export default function Dashboard({ email }) {
             {!d ? <div className="ad-skel" /> : (
               <ul className="ad-content">
                 {[['announcements', 'Announcements', 'megaphone'], ['videos', 'Videos', 'video'], ['initiatives', 'Initiatives', 'target']].map(([k, t, icon]) => (
-                  <li key={k}><Link to={'/admin/' + k}>
+                  <li key={k}><Link to={A('/' + k)}>
                     <span className="ad-ico sm"><Icon n={icon} size={18} /></span>
                     <span><b>{t}</b><small>{d.content[k][0]} live{d.content[k][1] ? `, ${d.content[k][1]} draft${d.content[k][1] === 1 ? '' : 's'}` : ''}</small></span>
                   </Link></li>
