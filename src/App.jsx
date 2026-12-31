@@ -19,6 +19,8 @@ const AdminApp = lazy(() => import('./admin/AdminApp.jsx'));
 
 // admin.digitalambattur.com serves the same build as the website. There, only the admin is available: every other address goes to /admin
 const ADMIN_HOST = /^admin\./.test(location.hostname);
+// The admin is only reachable on the admin. address, and on this computer while working on it. On the public address /admin is not found
+const ADMIN_HERE = ADMIN_HOST || /^(localhost|127\.|\[::1\])/.test(location.hostname);
 
 export default function App() {
   if (ADMIN_HOST) return (
@@ -29,7 +31,7 @@ export default function App() {
   );
   return (
     <Routes>
-      <Route path="admin/*" element={<Suspense fallback={null}><AdminApp /></Suspense>} />
+      {ADMIN_HERE && <Route path="admin/*" element={<Suspense fallback={null}><AdminApp /></Suspense>} />}
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="announcements" element={<Announcements />} />
