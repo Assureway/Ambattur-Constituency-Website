@@ -14,9 +14,9 @@ Letters are read on the visitor's device by Tesseract.js (`src/lib/letter.js`); 
 Training registration still needs its form (`src/pages/Soon.jsx`).
 
 ## Content
-- Without Supabase, content comes from `src/data/content.js`.
+- Without Supabase, videos and initiatives come from `src/data/content.js`. Announcements are only ever real @tndipr posts: without them the site shows a message, never samples.
 - Banner figures (registered, resolved, events): `stats` at the top of `src/data/content.js`, always read from this file. The percentage is calculated.
-- With Supabase: run `supabase/schema.sql`, copy `.env.example` to `.env`, fill in the URL and anon key. The site then reads published rows only (read-only public access); if the database is empty or unreachable it falls back to the local content.
+- With Supabase: run `supabase/schema.sql`, copy `.env.example` to `.env`, fill in the URL and anon key. The site then reads published rows only (read-only public access); if the database is empty or unreachable videos and initiatives fall back to the local content.
 - Official latest announcements can fill themselves from Instagram: see `INSTAGRAM.md`.
 - Public photos are in Cloudinary (cloud `lgymw1rk`), folders `ambattur/site`, `ambattur/banner` and `ambattur/instagram`; `src/lib/media.js` makes the links. In the data files `/assets/name.jpg` means the photo `ambattur/site/name`. Complaint files and letters stay in the private Supabase bucket `complaints`.
 - For the Supabase tables, paste a full photo or video link into `image_url`, `photos` or `url`.

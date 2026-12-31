@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../lib/app.jsx';
 import { APP_URL, slides, socials, stats, upcoming } from '../data/content.js';
-import NoticeCard from '../components/NoticeCard.jsx';
+import NoticeCard, { NewsState, NoticeBlanks } from '../components/NoticeCard.jsx';
 import InitiativeCard from '../components/InitiativeCard.jsx';
 import Reveal from '../components/Reveal.jsx';
 import Row from '../components/Row.jsx';
@@ -130,13 +130,14 @@ function Hero() {
 }
 
 function Announcements() {
-  const { t, announcements } = useApp();
+  const { t, announcements, news } = useApp();
   const list = announcements.slice(0, HOME_NOTICES);
   return (
     <section className="section" id="announcements">
       <div className="wrap">
-        <Row keep="notices" className="notices" head={<><h2>{t('Official latest announcements', 'அதிகாரப்பூர்வ அண்மை அறிவிப்புகள்')}</h2><p>{t('Latest Tamil Nadu government posts from @tndipr', '@tndipr பக்கத்தின் அண்மைத் தமிழ்நாடு அரசுப் பதிவுகள்')}</p></>}>{list.map(a => <NoticeCard key={a.id} a={a} />)}</Row>
-        <Link className="more" to="/announcements"><span>{t('View all announcements', 'அனைத்து அறிவிப்புகளையும் காண்க')}</span><Arrow /></Link>
+        <Row keep="notices" className="notices" head={<><h2>{t('Official latest announcements', 'அதிகாரப்பூர்வ அண்மை அறிவிப்புகள்')}</h2><p>{t('Latest Tamil Nadu government posts from @tndipr', '@tndipr பக்கத்தின் அண்மைத் தமிழ்நாடு அரசுப் பதிவுகள்')}</p></>}>{news === 'loading' ? <NoticeBlanks n={HOME_NOTICES} /> : list.map(a => <NoticeCard key={a.id} a={a} />)}</Row>
+        <NewsState />
+        <Link className="more" to="/announcements" hidden={news === 'failed'}><span>{t('View all announcements', 'அனைத்து அறிவிப்புகளையும் காண்க')}</span><Arrow /></Link>
       </div>
     </section>
   );

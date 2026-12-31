@@ -33,21 +33,6 @@ const places = [
 // One photo of the MLA and Chief Minister, then one of the area, and so on. The area photos repeat when they run out.
 export const slides = people.flatMap((p, k) => [p, places[k % places.length]]);
 
-export const announcements = [
-  { id: 'road-improvement', type: 'infra', date: '2026-12-18', image: '/assets/photo-road.jpg', focus: '50% 62%', title: ['Road improvement works in Ambattur', 'அம்பத்தூரில் சாலை மேம்பாட்டுப் பணிகள்'], text: ['New road laying and upgrades are to begin in key areas across the constituency.', 'தொகுதியின் முக்கியப் பகுதிகளில் புதிய சாலை அமைத்தல், மேம்படுத்தல் பணிகள் தொடங்குகின்றன.'] },
-  { id: 'drinking-water', type: 'util', date: '2026-12-14', image: '/assets/photo-water.jpg', focus: '50% 50%', title: ['Better drinking water supply', 'மேம்படுத்தப்பட்ட குடிநீர் விநியோகம்'], text: ['More supply and pipeline improvements are planned for the Ambattur zones.', 'அம்பத்தூர் பகுதிகளில் குடிநீர் விநியோகமும் குழாய் இணைப்புகளும் மேம்படுத்தப்படுகின்றன.'] },
-  { id: 'health-camp', type: 'health', date: '2026-12-10', image: '/assets/photo-health.jpg', focus: '50% 50%', title: ['Mega health camp for residents', 'மாபெரும் மருத்துவ முகாம்'], text: ['Free general check-ups and screening at the Ambattur Community Hall.', 'அம்பத்தூர் சமுதாயக் கூடத்தில் இலவசப் பொது மருத்துவப் பரிசோதனை.'] },
-  { id: 'ambattur-ot-traffic', type: 'infra', date: '2026-12-04', image: '/assets/photo-junction.jpg', focus: '50% 60%', title: ['Traffic improvements at Ambattur OT', 'அம்பத்தூர் ஓ.டி. சந்திப்பில் போக்குவரத்து மேம்பாடு'], text: ['Better signals, lane markings and pedestrian crossings are planned at the junction.', 'சந்திப்பில் மேம்பட்ட சிக்னல்கள், சாலைக் குறியீடுகள், பாதசாரிக் கடவைகள் அமைக்கத் திட்டமிடப்பட்டுள்ளது.'] },
-  { id: 'lake-cleanup', type: 'community', date: '2026-11-28', image: '/assets/photo-lake.jpg', focus: '50% 50%', title: ['Ambattur lake clean-up', 'அம்பத்தூர் ஏரி தூய்மைப் பணி'], text: ['Volunteers and residents are invited to help clean the lake and its banks.', 'ஏரியையும் அதன் கரைகளையும் தூய்மைப்படுத்தத் தன்னார்வலர்களும் குடியிருப்பாளர்களும் அழைக்கப்படுகிறார்கள்.'] },
-  { id: 'interior-streets', type: 'infra', date: '2026-11-21', image: '/assets/photo-relay.jpg', focus: '60% 50%', title: ['Interior streets to be relaid', 'உட்புறத் தெருக்களில் புதிய சாலை'], text: ['Damaged interior streets will be relaid ward by ward.', 'சேதமடைந்த உட்புறத் தெருக்களில் வார்டு வாரியாகப் புதிய சாலை அமைக்கப்படும்.'] },
-  { id: 'evening-tuition', type: 'education', date: '2026-11-14', image: '/assets/photo-books.jpg', focus: '50% 60%', title: ['Free evening tuition classes', 'இலவச மாலை நேரத் தனிப்பயிற்சி'], text: ['Evening classes for school students, with study material provided free.', 'பள்ளி மாணவர்களுக்கு மாலை நேர வகுப்புகள்; பாடக் கையேடுகள் இலவசம்.'] },
-  { id: 'free-food', type: 'community', date: '2026-11-07', image: '/assets/photo-food.jpg', focus: '50% 50%', title: ['Free food for those in need', 'தேவைப்படுவோருக்கு இலவச உணவு'], text: ['Freshly cooked meals will be served at points across the constituency.', 'தொகுதியின் பல இடங்களில் புதிதாகச் சமைத்த உணவு வழங்கப்படும்.'] },
-  { id: 'led-street-lights', type: 'infra', date: '2026-10-30', image: '/assets/photo-light.jpg', focus: '50% 50%', title: ['New LED street lights', 'புதிய எல்.இ.டி. தெரு விளக்குகள்'], text: ['Old street lights will be replaced to make roads safer after dark.', 'இரவில் சாலைகள் பாதுகாப்பாக இருக்கப் பழைய தெரு விளக்குகள் மாற்றப்படும்.'] },
-  { id: 'tree-planting', type: 'community', date: '2026-10-17', image: '/assets/photo-trees.jpg', focus: '50% 60%', title: ['Tree planting drive', 'மரம் நடும் பணி'], text: ['Saplings will be planted along streets, in parks and around schools.', 'தெருக்கள், பூங்காக்கள், பள்ளி வளாகங்களில் மரக்கன்றுகள் நடப்படும்.'] }
-];
-
-export const noticeTypes = { infra: ['Infrastructure', 'உள்கட்டமைப்பு'], util: ['Public utilities', 'பொதுப் பயன்பாடு'], health: ['Health', 'சுகாதாரம்'], education: ['Education', 'கல்வி'], community: ['Community', 'சமூகம்'] };
-
 export const months = [
   ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
   ['ஜன', 'பிப்', 'மார்', 'ஏப்', 'மே', 'ஜூன்', 'ஜூலை', 'ஆக', 'செப்', 'அக்', 'நவ', 'டிச']

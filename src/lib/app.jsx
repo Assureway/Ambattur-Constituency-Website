@@ -11,14 +11,12 @@ export const useApp = () => useContext(Ctx);
 const pair = (r, f) => [r[f + '_en'] ?? '', r[f + '_ta'] ?? r[f + '_en'] ?? ''];
 
 async function fromSupabase() {
-  const [a, v, i] = await Promise.all([
-    supabase.from('announcements').select('*').eq('published', true).order('date', { ascending: false }),
+  const [v, i] = await Promise.all([
     supabase.from('videos').select('*').eq('published', true).order('sort'),
     supabase.from('initiatives').select('*').eq('published', true).order('sort')
   ]);
-  if (a.error || v.error || i.error) throw a.error || v.error || i.error;
+  if (v.error || i.error) throw v.error || i.error;
   return {
-    announcements: a.data.map(r => ({ id: r.slug, type: r.type, date: r.date, image: r.image_url, focus: r.focus, title: pair(r, 'title'), text: pair(r, 'text') })),
     videos: v.data.map(r => ({ id: r.slug, image: r.image_url, type: r.type, date: r.date, url: r.url || '', smallCover: r.small_cover, title: pair(r, 'title'), text: r.text_en ? pair(r, 'text') : null })),
     initiatives: i.data.map(r => ({ id: r.slug, image: r.image_url, title: pair(r, 'title'), aim: pair(r, 'aim'), progress: pair(r, 'progress'), photos: r.photos?.length ? r.photos : [r.image_url] }))
   };
@@ -35,21 +33,27 @@ async function fromInstagram() {
   });
 }
 
+// After this long without an answer the reader is told that the posts cannot be shown; they still appear if they arrive later
+const NEWS_WAIT = 15000;
+
 export function AppProvider({ children }) {
   const [lang, setLangState] = useState(load('lang') === 'ta' ? 'ta' : 'en');
-  const [content, setContent] = useState({ announcements: local.announcements, videos: local.videos, initiatives: local.initiatives });
+  const [content, setContent] = useState({ videos: local.videos, initiatives: local.initiatives });
+  // Announcements are only ever the real posts: news is 'loading', 'ready' or 'failed', and there is no sample content to fall back to
+  const [{ announcements, news }, setNews] = useState({ announcements: [], news: supabase ? 'loading' : 'failed' });
   const [toastMsg, setToastMsg] = useState(null);
   const timer = useRef();
 
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   useEffect(() => {
     if (!supabase) return;
-    // Each part falls back to the local content on its own if it is empty or cannot be reached
+    // Videos and initiatives each fall back to the local content if they are empty or cannot be reached
     const put = c => setContent(old => ({ ...old, ...Object.fromEntries(Object.entries(c).filter(([, v]) => v.length)) }));
-    Promise.allSettled([fromSupabase(), fromInstagram()]).then(([own, insta]) => {
-      if (own.value) put(own.value);
-      if (insta.value) put({ announcements: insta.value });
-    });
+    fromSupabase().then(put, () => {});
+    const failed = () => setNews(old => old.news === 'loading' ? { announcements: [], news: 'failed' } : old);
+    const late = setTimeout(failed, NEWS_WAIT);
+    fromInstagram().then(posts => posts.length ? setNews({ announcements: posts, news: 'ready' }) : failed(), failed).finally(() => clearTimeout(late));
+    return () => clearTimeout(late);
   }, []);
 
   const setLang = l => { setLangState(l); save('lang', l); setToastMsg(null); };
@@ -58,5 +62,5 @@ export function AppProvider({ children }) {
   const toast = useCallback(m => { setToastMsg(m); clearTimeout(timer.current); timer.current = setTimeout(() => setToastMsg(null), 3500); }, []);
   const fmtDate = iso => { const [y, m, d] = iso.split('-').map(Number); return d + ' ' + local.months[i][m - 1] + ' ' + y; };
 
-  return <Ctx.Provider value={{ lang, setLang, t, i, toast, toastMsg, fmtDate, ...content }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ lang, setLang, t, i, toast, toastMsg, fmtDate, announcements, news, ...content }}>{children}</Ctx.Provider>;
 }
