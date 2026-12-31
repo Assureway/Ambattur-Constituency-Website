@@ -1,3 +1,6 @@
 # The function checks its own secret (CRON_SECRET), so Supabase's login check is off for it
 [functions.sync-instagram]
 verify_jwt = false
+
+[functions.sync-youtube]
+verify_jwt = false
