@@ -11,7 +11,7 @@ Deno.serve(async req => {
     const secretKeys = JSON.parse(env('SUPABASE_SECRET_KEYS') || '{}');
     const db = createClient(env('SUPABASE_URL'), secretKeys.default ?? env('SUPABASE_SERVICE_ROLE_KEY'), { auth: { persistSession: false } });
     const found = await fetchVideos();
-    const { data, error } = await db.from('videos').select('slug,url');
+    const { data, error } = await db.from('videos').select('slug,url,sort');
     if (error) throw new Error(error.message);
     const rows = newRows(found, data ?? []);
     if (rows.length) {

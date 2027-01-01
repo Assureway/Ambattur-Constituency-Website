@@ -41,6 +41,7 @@ export default function Header() {
               <li><Link to="/schemes" aria-current={pathname.startsWith('/schemes') ? 'page' : undefined}>{t('Schemes', 'திட்டங்கள்')}</Link></li>
               {item('#watch', '/videos', 'Interviews & Events', 'நேர்காணல்களும் நிகழ்வுகளும்')}
               <li><Link to="/complaint" aria-current={pathname === '/complaint' ? 'page' : undefined}>{t('Complaint', 'புகார்')}</Link></li>
+              <li><Link to="/faq" aria-current={pathname === '/faq' ? 'page' : undefined}>{t('FAQ', 'கேள்விகள்')}</Link></li>
               <li><Link to="/contact" aria-current={pathname === '/contact' ? 'page' : undefined}>{t('Contact', 'தொடர்பு')}</Link></li>
             </ul>
           </nav>

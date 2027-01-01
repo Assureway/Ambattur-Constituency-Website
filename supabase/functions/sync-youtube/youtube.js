@@ -17,17 +17,19 @@ export async function fetchVideos(channelId = CHANNEL_ID) {
 export const idOf = url => /(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/.exec(url || '')?.[1];
 
 // Rows for the videos table: only videos that are not there yet, so nothing the admin changed or removed is touched or brought back.
-// existing: rows of the table (slug, url).
+// They go after every video already there, oldest first, so the newest is always last.
+// existing: rows of the table (slug, url, sort).
 export function newRows(videos, existing) {
   const have = new Set(existing.flatMap(r => [r.slug, idOf(r.url)]).filter(Boolean));
-  return videos.filter(v => !have.has(v.id) && !have.has('yt-' + v.id)).map(v => ({
+  const last = Math.max(-1, ...existing.map(r => r.sort ?? 0));
+  return videos.filter(v => !have.has(v.id) && !have.has('yt-' + v.id)).sort((a, b) => Date.parse(a.published) - Date.parse(b.published)).map((v, n) => ({
     slug: 'yt-' + v.id, type: 'event',
     date: new Date(v.published).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }),
     url: 'https://www.youtube.com/watch?v=' + v.id,
     title_en: v.title, title_ta: v.title,
     text_en: v.description.slice(0, 600) || null, text_ta: v.description.slice(0, 600) || null,
     small_cover: true, // every video has this size of cover; the larger one may not exist
-    sort: -Math.floor(Date.parse(v.published) / 1000), // newest first, ahead of the hand-ordered ones
+    sort: last + 1 + n,
     published: true
   }));
 }

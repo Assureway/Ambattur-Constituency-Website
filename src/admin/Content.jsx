@@ -75,7 +75,7 @@ export const sections = {
     ]
   },
   videos: {
-    label: 'Videos', icon: 'video', table: 'videos', order: ['sort', true], blank: { type: 'speech', sort: 0 },
+    label: 'Videos', icon: 'video', table: 'videos', order: ['sort', true], blank: { type: 'speech', sort: 0 }, addLast: true, // a new video goes after the others
     listTitle: 'title_en', listMeta: r => `${r.type === 'speech' ? 'Interview' : 'Event'}${r.date ? ' · ' + r.date : ''}`,
     fields: [
       { k: 'type', label: 'Kind', type: 'choice', required: true, hint: 'Shown on the video card and its page on the website', options: [['speech', 'Interview'], ['event', 'Event']] },
@@ -357,7 +357,7 @@ export default function Content() {
   if (edit) return <Editor cfg={cfg} row={edit} key={edit.id || 'new'} onDone={cancelled => { setEdit(null); if (!cancelled) load(); }} />;
   return (
     <>
-      <div className="ad-head"><h1>{cfg.label}</h1><button className="ad-btn" onClick={() => setEdit({ ...cfg.blank, published: false })}>Add new</button></div>
+      <div className="ad-head"><h1>{cfg.label}</h1><button className="ad-btn" onClick={() => setEdit({ ...cfg.blank, ...(cfg.addLast && { sort: Math.max(-1, ...(rows || []).map(r => r.sort ?? 0)) + 1 }), published: false })}>Add new</button></div>
       {err && <p className="ad-err">{err}</p>}
       {rows && rows.length > 0 && cfg.textCards && <input type="search" className="ad-search" placeholder="Search by name" aria-label="Search" value={q} onChange={e => setQ(e.target.value)} />}
       {rows && rows.length > 0 && (
