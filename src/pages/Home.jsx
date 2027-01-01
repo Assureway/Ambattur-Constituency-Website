@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../lib/app.jsx';
 import { APP_URL, socials } from '../data/content.js';
@@ -95,12 +95,14 @@ function Hero() {
   const run = useStart(box);
   const copy = useLines([run, lang]);
   const [{ on, out }, setAt] = useState({ on: 0, out: -1 });
-  const [state, setState] = useState({}); // photo number -> 'ok' once it can be shown, 'bad' if it cannot be loaded
-  // The photos can change once the admin's list arrives: start again from the first
-  useEffect(() => { setAt({ on: 0, out: -1 }); setState({}); }, [slides]);
-  const mark = (k, v) => setState(old => ({ ...old, [k]: v }));
-  const next = slides.map((_, k) => (on + 1 + k) % slides.length).find(k => state[k] !== 'bad');
-  const ready = next !== on && state[next] === 'ok';
+  const [state, setState] = useState({}); // address of the photo -> 'ok' once it can be shown, 'bad' if it cannot be loaded
+  const photos = useMemo(() => slides.map(s => s.url ? bannerSrc(s.url) : bannerPhoto(s.file)), [slides]);
+  // The photos can change once the admin's list arrives: start again from the first. What is already loaded stays known, as the browser does not report it twice
+  useEffect(() => { setAt({ on: 0, out: -1 }); }, [slides]);
+  const mark = (src, v) => setState(old => ({ ...old, [src]: v }));
+  const is = k => state[photos[k]?.src];
+  const next = slides.map((_, k) => (on + 1 + k) % slides.length).find(k => is(k) !== 'bad');
+  const ready = next !== on && is(next) === 'ok';
   const since = useRef(0);
   useEffect(() => { since.current = Date.now(); }, [on]);
   // Each photo stays for SLIDE_MS, or longer if the next one is still downloading
@@ -114,8 +116,8 @@ function Hero() {
       <div className="slides" aria-hidden="true">{slides.map((s, k) => (
         <div key={k} className={'slide' + (s.tall ? ' tall' : '') + (s.zoom ? ' zoom' : '') + (k === on ? ' on' : k === out ? ' out' : '')}>
           {/* Each photo is fetched one turn before it is needed, and dropped after it has left */}
-          {state[k] !== 'bad' && (k === on || k === out || k === next) && <img {...(s.url ? bannerSrc(s.url) : bannerPhoto(s.file))} alt=""
-            onLoad={e => e.target.decode().then(() => mark(k, 'ok'), () => mark(k, 'bad'))} onError={() => mark(k, 'bad')} />}
+          {is(k) !== 'bad' && (k === on || k === out || k === next) && <img key={photos[k].src} {...photos[k]} alt=""
+            onLoad={e => e.target.decode().then(() => mark(photos[k].src, 'ok'), () => mark(photos[k].src, 'bad'))} onError={() => mark(photos[k].src, 'bad')} />}
         </div>))}</div>
       <div className="wrap hero-in">
         <div className="hero-text" ref={copy} key={lang}>
