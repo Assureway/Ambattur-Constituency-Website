@@ -1,8 +1,9 @@
 // Local content. Used when Supabase is not configured, and as the fallback if it cannot be reached.
 // Every text is [English, Tamil]. Newest first.
 
-// Figures in the welcome banner, as in the Figma design. The percentage and "In progress" are worked out from these.
-export const stats = { registered: 121, resolved: 112, events: 34 };
+// Complaint figures in the welcome banner, from the MLA office's dashboard on 1 January 2027. Only the percentage is worked out.
+// The dashboard also had 282 open, 690 closed and 71 rejected; these are in the total but not shown.
+export const stats = { registered: 2776, resolved: 906, in_progress: 248, under_review: 579 };
 
 // Logos in the welcome banner. Facebook: put the page address between the quotes; until then the logo only shows a message.
 export const socials = [

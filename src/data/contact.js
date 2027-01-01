@@ -1,15 +1,14 @@
 // Everything on the Contact page, and the office details in the footer. Every text is [English, Tamil].
 // Numbers were checked on 30 December 2026; `from` is where each one was found.
 
-// The address was confirmed on 30 December 2026 and the phone on 31 December 2026. The email is from the public MLA lists tnmla.in and
-// tamilnadudata.org, not from the office itself.
+// The address was confirmed on 30 December 2026, the phone on 31 December 2026 and the email on 1 January 2027.
 export const office = {
   address: [
     'Villivakkam Panchayat Union Office, 4, Chennai - Thiruvallur High Road, Dobhi Colony, Kamarajapuram, Ambattur, Chennai, Tamil Nadu 600053',
     'வில்லிவாக்கம் ஊராட்சி ஒன்றிய அலுவலகம், 4, சென்னை - திருவள்ளூர் நெடுஞ்சாலை, டோபி காலனி, காமராஜபுரம், அம்பத்தூர், சென்னை, தமிழ்நாடு 600053'
   ],
   phone: '90030 40304',
-  email: 'mlaambattur@tn.gov.in',
+  email: 'balamuruganambatturmla@gmail.com',
   hours: ['Monday to Friday, 10 am to 5.30 pm', 'திங்கள் – வெள்ளி, காலை 10 – மாலை 5.30']
 };
 
