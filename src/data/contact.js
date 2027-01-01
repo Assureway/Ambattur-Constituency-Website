@@ -7,7 +7,7 @@ export const office = {
     'Villivakkam Panchayat Union Office, 4, Chennai - Thiruvallur High Road, Dobhi Colony, Kamarajapuram, Ambattur, Chennai, Tamil Nadu 600053',
     'வில்லிவாக்கம் ஊராட்சி ஒன்றிய அலுவலகம், 4, சென்னை - திருவள்ளூர் நெடுஞ்சாலை, டோபி காலனி, காமராஜபுரம், அம்பத்தூர், சென்னை, தமிழ்நாடு 600053'
   ],
-  phone: '638424800',
+  phone: '63842 48000',
   email: 'balamuruganambatturmla@gmail.com',
   hours: ['Monday to Friday, 10 am to 5.30 pm', 'திங்கள் – வெள்ளி, காலை 10 – மாலை 5.30']
 };
