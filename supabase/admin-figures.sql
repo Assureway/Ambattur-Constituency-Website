@@ -1,4 +1,4 @@
--- The banner figures (complaints registered, resolved, in progress, under review). `events` is no longer shown. One row, read by the website and the admin Overview.
+-- The banner figures (complaints registered, resolved, in progress, under review). `resolved` holds resolved + closed, shown as "Completed". `events` is no longer shown. One row, read by the website and the admin Overview.
 -- Safe to run more than once.
 create table if not exists site_figures (
   id int primary key default 1 check (id = 1),
@@ -9,7 +9,7 @@ create table if not exists site_figures (
 );
 alter table site_figures add column if not exists in_progress int not null default 0;
 alter table site_figures add column if not exists under_review int not null default 0;
-insert into site_figures (id, registered, resolved, in_progress, under_review) values (1, 2776, 906, 248, 579) on conflict (id) do nothing;
+insert into site_figures (id, registered, resolved, in_progress, under_review) values (1, 2776, 1596, 248, 579) on conflict (id) do nothing;
 alter table site_figures enable row level security;
 revoke all on site_figures from anon, authenticated;
 grant select on site_figures to anon, authenticated;

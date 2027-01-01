@@ -2,8 +2,8 @@
 // Every text is [English, Tamil]. Newest first.
 
 // Complaint figures in the welcome banner, from the MLA office's dashboard on 1 January 2027. Only the percentage is worked out.
-// The dashboard also had 282 open, 690 closed and 71 rejected; these are in the total but not shown.
-export const stats = { registered: 2776, resolved: 906, in_progress: 248, under_review: 579 };
+// `resolved` is shown as "Completed": 906 resolved + 690 closed. The dashboard also had 282 open and 71 rejected; these are in the total but not shown.
+export const stats = { registered: 2776, resolved: 1596, in_progress: 248, under_review: 579 };
 
 // Logos in the welcome banner. One without a url only shows a message.
 export const socials = [

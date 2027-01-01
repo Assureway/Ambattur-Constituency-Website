@@ -46,7 +46,7 @@ function Figures({ run }) {
   return (
     <dl className="figures">
       <div><dt>{t('Complaints registered', 'பதிவான புகார்கள்')}</dt><dd>{count(stats.registered)}</dd></div>
-      <div className="done"><dt>{t('Complaints resolved', 'தீர்க்கப்பட்ட புகார்கள்')}</dt><dd>{count(stats.resolved)}</dd><dd className="share"><b><span aria-hidden="true">{Math.round(pct * part)}%</span><span className="unseen">{pct}%</span></b><span className="track" aria-hidden="true"><i style={{ width: pct * part + '%' }}></i></span></dd></div>
+      <div className="done"><dt>{t('Completed', 'முடிக்கப்பட்டவை')}</dt><dd>{count(stats.resolved)}</dd><dd className="share"><b><span aria-hidden="true">{Math.round(pct * part)}%</span><span className="unseen">{pct}%</span></b><span className="track" aria-hidden="true"><i style={{ width: pct * part + '%' }}></i></span></dd></div>
       <div><dt>{t('In progress', 'நடவடிக்கையில் உள்ளவை')}</dt><dd>{count(stats.in_progress)}</dd></div>
       <div><dt>{t('Under review', 'பரிசீலனையில் உள்ளவை')}</dt><dd>{count(stats.under_review)}</dd></div>
     </dl>

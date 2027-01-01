@@ -1,7 +1,7 @@
 // Everything on the Contact page, and the office details in the footer. Every text is [English, Tamil].
 // Numbers were checked on 30 December 2026; `from` is where each one was found.
 
-// The address was confirmed on 30 December 2026, and the phone and email on 1 January 2027. The phone was given with only 9 digits.
+// The address was confirmed on 30 December 2026, and the phone and email on 1 January 2027.
 export const office = {
   address: [
     'Villivakkam Panchayat Union Office, 4, Chennai - Thiruvallur High Road, Dobhi Colony, Kamarajapuram, Ambattur, Chennai, Tamil Nadu 600053',

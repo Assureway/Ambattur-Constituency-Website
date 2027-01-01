@@ -1,4 +1,4 @@
-// The banner figures: complaints registered, resolved, in progress and under review. Shown on the website's welcome banner and on the admin Overview.
+// The banner figures: complaints registered, completed (the `resolved` column: resolved + closed), in progress and under review. Shown on the website's welcome banner and on the admin Overview.
 // They come from the one row in the site_figures table (supabase/admin-figures.sql), so changing it updates both places.
 // If the table cannot be read they are the numbers in src/data/content.js.
 // When the Namma MLA app's API is ready, fetch from it inside load() and nothing else needs to change.

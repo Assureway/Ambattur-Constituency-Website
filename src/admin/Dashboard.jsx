@@ -68,7 +68,7 @@ export default function Dashboard({ email }) {
           </div>
           <div className="ad-stat static st-resolved">
             <span className="ad-ico"><Icon n="check" /></span>
-            <b>{fig.resolved.toLocaleString('en-IN')} <em className="ad-share">{fig.rate}%</em></b><span className="ad-stat-t">Complaints resolved</span>
+            <b>{fig.resolved.toLocaleString('en-IN')} <em className="ad-share">{fig.rate}%</em></b><span className="ad-stat-t">Completed</span>
           </div>
           <div className="ad-stat static st-in_progress">
             <span className="ad-ico"><Icon n="tool" /></span>
