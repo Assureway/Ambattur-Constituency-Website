@@ -12,6 +12,9 @@ export const office = {
   hours: ['Monday to Friday, 10 am to 5.30 pm', 'திங்கள் – வெள்ளி, காலை 10 – மாலை 5.30']
 };
 
+// The office as Google Maps knows it: for the map and the Get directions button
+export const mapPlace = 'Ambattur MLA Office, Villivakkam Panchayat Union Office, 4, Chennai - Thiruvallur High Rd, Dobhi Colony, Kamarajapuram, Ambattur, Chennai, Tamil Nadu 600053';
+
 export const helplines = [
   {
     title: ['Emergency', 'அவசர உதவி'], urgent: true,

@@ -4,6 +4,7 @@ import { useApp } from '../lib/app.jsx';
 import { embed } from '../lib/embed.js';
 import { kinds } from '../data/content.js';
 import Photo from './Photo.jsx';
+import Player from './Player.jsx';
 
 // YouTube videos show their own YouTube thumbnail; others show v.image.
 // The video sits on top and plays inside the card; its title and description are below
@@ -20,8 +21,7 @@ export default function VideoCard({ v }) {
   };
   return (
     <li data-type={v.type}>
-      {playing && e.frame ? <iframe className="card-video" src={e.frame + '?autoplay=1'} title={v.title[i]} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
-        : playing ? <video className="card-video" src={e.file} controls autoPlay />
+      {playing ? <Player e={e} title={v.title[i]} className="card-video" start />
         : <button onClick={play} aria-label={t('Play: ', 'இயக்கு: ') + v.title[i]}>
             <span className={'thumb' + (v.type === 'speech' && !cover ? ' person' : '')}>{(cover || v.image) && <Photo src={cover || v.image} backup={e.smallCover} alt="" loading="lazy" />}<span className="play" aria-hidden="true"></span></span>
           </button>}

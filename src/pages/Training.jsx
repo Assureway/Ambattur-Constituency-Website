@@ -4,7 +4,8 @@ import { Link } from 'react-router-dom';
 import { useApp } from '../lib/app.jsx';
 import { PageHead } from '../components/Common.jsx';
 import { form as f, interests, paths, programme as p, statuses } from '../data/training.js';
-import { check, isMinor, register, resumeProblem, takesResume } from '../lib/training.js';
+import { cleanName, cleanPhone } from '../lib/fields.js';
+import { check, isMinor, MAX_INTERESTS, NOT_SURE, register, resumeProblem, takesResume } from '../lib/training.js';
 
 const icons = {
   place: 'M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21zM12 7a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z',
@@ -57,7 +58,7 @@ function Form({ onDone }) {
   const [busy, setBusy] = useState(false);
   const sending = useRef(false), picker = useRef();
 
-  const set = (k, value) => {
+  const set = (k, value, problem) => {
     const next = { ...v, [k]: value };
     if (k === 'status' && !takesResume(next)) next.resume = null;
     setV(next);
@@ -65,9 +66,23 @@ function Form({ onDone }) {
     delete left[k];
     if (k === 'status') delete left.resume;
     if (k === 'age' && !isMinor(next)) for (const g of ['guardianName', 'guardianMobile', 'guardianConsent']) delete left[g];
+    if (problem) left[k] = problem;
     setErrors(left);
     if (!Object.keys(left).length) setNotice('');
   };
+  // When someone leaves a box, what they typed there is checked at once. An empty box waits until Submit
+  const leave = k => () => { const wrong = check(v)[k]; if (v[k].trim() && wrong) setErrors(o => ({ ...o, [k]: wrong })); };
+  const clean = { name: cleanName, guardianName: cleanName, mobile: cleanPhone, guardianMobile: cleanPhone, age: x => x.replace(/\D/g, '').slice(0, 2), email: x => x.replace(/\s/g, '') };
+  const typed = k => e => { const x = e.target.value, y = clean[k] ? clean[k](x) : x; set(k, y, clean[k] === cleanName && y !== x ? k : undefined); };
+  // Up to MAX_INTERESTS, or "Not sure yet" on its own
+  const choose = value => {
+    const had = v.interests;
+    if (had.includes(value)) return set('interests', had.filter(y => y !== value));
+    if (value === NOT_SURE) return set('interests', [value]);
+    const now = [...had.filter(y => y !== NOT_SURE), value];
+    if (now.length <= MAX_INTERESTS) set('interests', interests.map(y => y.value).filter(y => now.includes(y)));
+  };
+  const full = v.interests.length >= MAX_INTERESTS;
   // Shows the messages and moves to the first field that needs attention
   const show = (found, message) => {
     setErrors(found);
@@ -114,7 +129,7 @@ function Form({ onDone }) {
     <div className={'field' + (wide ? ' wide' : '') + (errors[k] ? ' bad' : '')}>
       <label htmlFor={'r-' + k}>{f.labels[k][i]} {mark(need)}</label>
       {hint(k)}
-      <input id={'r-' + k} type="text" value={v[k]} onChange={e => set(k, e.target.value)} aria-required={need} {...state(k)} {...more} />
+      <input id={'r-' + k} type="text" value={v[k]} onChange={typed(k)} onBlur={leave(k)} aria-required={need} {...state(k)} {...more} />
       {error(k)}
     </div>
   );
@@ -130,8 +145,8 @@ function Form({ onDone }) {
       {hint(k)}
       <div>{list.map((x, n) => {
         const on = type === 'radio' ? v[k] === x.value : v[k].includes(x.value);
-        return <label key={x.value} className="pick"><input id={n ? undefined : 'r-' + k} type={type} name={'r-' + k} value={x.value} checked={on} aria-invalid={!!errors[k]}
-          onChange={() => set(k, type === 'radio' ? x.value : on ? v[k].filter(y => y !== x.value) : list.map(y => y.value).filter(y => y === x.value || v[k].includes(y)))} /><span>{x.name[i]}</span></label>;
+        return <label key={x.value} className="pick"><input id={n ? undefined : 'r-' + k} type={type} name={'r-' + k} value={x.value} checked={on} disabled={type === 'checkbox' && full && !on && x.value !== NOT_SURE} aria-invalid={!!errors[k]}
+          onChange={() => type === 'radio' ? set(k, x.value) : choose(x.value)} /><span>{x.name[i]}</span></label>;
       })}</div>
       {error(k)}
     </fieldset>
@@ -143,10 +158,10 @@ function Form({ onDone }) {
       <p className="hint">{f.lead[i]}</p>
       <fieldset>
         <legend>{f.you[i]}</legend>
-        {text('name', true, { autoComplete: 'name' }, true)}
+        {text('name', true, { autoComplete: 'name', maxLength: 100 }, true)}
         {text('mobile', true, { type: 'tel', autoComplete: 'tel' }, true)}
         {text('email', false, { type: 'email', autoComplete: 'email' }, true)}
-        {text('age', true, { inputMode: 'numeric', autoComplete: 'off', maxLength: 5 })}
+        {text('age', true, { inputMode: 'numeric', autoComplete: 'off' })}
       </fieldset>
       {isMinor(v) && <fieldset>
         <legend>{f.guardian[i]}</legend>

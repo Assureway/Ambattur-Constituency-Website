@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase.js';
 import { fmtDate } from '../lib/admin.js';
 import { grievances, statuses, wards } from '../data/complaint.js';
+import { cleanPhone, phoneOk } from '../lib/fields.js';
 
 const order = statuses.map(s => s[0]);
 const label = s => statuses.find(x => x[0] === s)?.[1][0] || s;
@@ -39,6 +40,29 @@ function Files({ files }) {
   );
 }
 
+// The only part of a complaint that can be changed: people ask the office to update their number (supabase/complaint-checks.sql)
+function PhoneNumber({ c, onSaved }) {
+  const [v, setV] = useState(null), [busy, setBusy] = useState(false), [err, setErr] = useState('');
+  if (v === null) return <>{c.phone ? <a href={'tel:' + c.phone}>{c.phone}</a> : '—'} <button type="button" className="ad-link" onClick={() => { setErr(''); setV(c.phone); }}>Change</button></>;
+  const save = async e => {
+    e.preventDefault();
+    if (!phoneOk(v)) return setErr('Enter a 10-digit mobile number that starts with 6, 7, 8 or 9.');
+    setBusy(true);
+    const { data, error } = await supabase.from('complaints').update({ phone: v }).eq('id', c.id).select('id');
+    setBusy(false);
+    if (error || !data.length) return setErr(error?.message || 'The number was not changed.');
+    setV(null); onSaved();
+  };
+  return (
+    <form className="ad-phone" onSubmit={save} noValidate>
+      <input type="tel" value={v} autoFocus aria-label="New phone number" onChange={e => { setErr(''); setV(cleanPhone(e.target.value)); }} />
+      <button className="ad-btn" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button>
+      <button type="button" className="ad-btn ghost" onClick={() => setV(null)}>Cancel</button>
+      {err && <p className="ad-err" role="alert">{err}</p>}
+    </form>
+  );
+}
+
 function Detail({ id, onClose }) {
   const [c, setC] = useState(null), [err, setErr] = useState('');
   const load = useCallback(async () => {
@@ -63,7 +87,7 @@ function Detail({ id, onClose }) {
           <h2>Complaint</h2>
           <dl className="ad-dl">
             {row('Name', c.name)}
-            {row('Phone', c.phone && <a href={'tel:' + c.phone}>{c.phone}</a>)}
+            <dt>Phone</dt><dd><PhoneNumber c={c} onSaved={load} /></dd>
             {row('Ward', c.ward)}
             {row('Street', c.street)}
             {row('Address', c.address)}

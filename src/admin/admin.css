@@ -355,3 +355,5 @@
   .ad-table thead{display:none}.ad-table tr{display:block;border-top:1px solid var(--line);padding:.4rem 0}.ad-table td{display:block;border:0;padding:.2rem 1rem}
   .ad-table td[data-l]::before{content:attr(data-l) ": ";color:var(--mut);font-size:.8rem}
 }
+
+.ad-phone{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.ad-phone input{width:11rem}.ad-phone .ad-err{flex-basis:100%;margin:0}

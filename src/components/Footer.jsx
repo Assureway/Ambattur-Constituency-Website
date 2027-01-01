@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../lib/app.jsx';
+import { Link } from 'react-router-dom';
 import { tel } from '../data/contact.js';
 import { useLines, words } from './Common.jsx';
 
@@ -33,6 +34,7 @@ export default function Footer() {
             <dt>{t('Address', 'முகவரி')}</dt><dd>{office.address[i]}</dd>
             <dt>{t('Hours', 'நேரம்')}</dt><dd>{office.hours[i]}</dd>
             <dt>{t('Phone and email', 'தொலைபேசி, மின்னஞ்சல்')}</dt><dd><a href={tel(office.phone)}>{office.phone}</a><br /><a href={'mailto:' + office.email}>{office.email}</a></dd>
+            <dt>{t('Help', 'உதவி')}</dt><dd><Link to="/faq">{t('Frequently asked questions', 'அடிக்கடி கேட்கப்படும் கேள்விகள்')}</Link></dd>
           </dl>
         </div>
         <nav aria-label="Government services">

@@ -162,9 +162,12 @@ export function FindSchemes() {
 
 function Card({ s, open }) {
   const { t, i } = useApp();
+  const box = useRef(), { hash, key } = useLocation();
+  // A link from the search box, such as /schemes/all#scheme-apy, opens that scheme
+  useEffect(() => { if (hash === '#scheme-' + s.id) box.current.open = true; }, [hash, key]);
   return (
-    <div className="scheme">
-      <details open={open}>
+    <div className="scheme" id={'scheme-' + s.id}>
+      <details open={open} ref={box}>
         <summary><span className="kind-icon"><Icon name={s.kind} /></span><span><b>{s.name[i]}</b><span className="gives">{s.gives[i]}</span></span><Icon name="down" /></summary>
         <div className="scheme-body">
           <p>{s.text[i]}</p>

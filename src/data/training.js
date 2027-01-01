@@ -4,7 +4,7 @@
 export const programme = {
   title: ['Initiative 01: AI Training & Career Guidance', 'முன்னெடுப்பு 01: செயற்கை நுண்ணறிவுப் பயிற்சி, தொழில் வழிகாட்டல்'],
   project: ['Digital Ambattur', 'டிஜிட்டல் அம்பத்தூர்'],
-  by: ['By Assureway Software Services', 'வழங்குபவர்: Assureway Software Services'],
+  by: ['By Assureway Software Services', 'வழங்குபவர்: அஷ்யூர்வே சாஃப்ட்வேர் சர்வீசஸ்'],
   intro: ['Learn how AI is used and how real technology products are built, in person, at a local coaching centre in your community.', 'செயற்கை நுண்ணறிவு (AI) எவ்வாறு பயன்படுகிறது, உண்மையான தொழில்நுட்பத் தயாரிப்புகள் எவ்வாறு உருவாகின்றன என்பதை உங்கள் பகுதியிலுள்ள பயிற்சி மையத்தில் நேரில் கற்றுக்கொள்ளுங்கள்.'],
   photo: '/assets/ai-training.jpg',
   register: ['Register now', 'பதிவு செய்க'],
@@ -68,11 +68,11 @@ export const form = {
   },
   hints: {
     mobile: ['10-digit Indian mobile number, for example 98765 43210', '10 இலக்க இந்தியக் கைபேசி எண், எ.கா. 98765 43210'],
-    age: ['In years, for example 21', 'ஆண்டுகளில், எ.கா. 21'],
+    age: ['In years, from 10 to 60', 'ஆண்டுகளில், 10 முதல் 60 வரை'],
     area: ['For example: Ambattur OT, Mogappair, Padi', 'எ.கா. அம்பத்தூர் ஓ.டி., முகப்பேர், பாடி'],
     resume: ['One PDF or Word file, up to 2 MB', 'ஒரு PDF அல்லது Word கோப்பு, 2 MB வரை'],
     education: ['For example: B.Com 2nd year, or Accounts assistant', 'எ.கா. B.Com 2ஆம் ஆண்டு, கணக்கு உதவியாளர்'],
-    interests: ['Choose one or more', 'ஒன்று அல்லது அதற்கு மேல் தேர்ந்தெடுக்கவும்']
+    interests: ['Choose up to 3, or “Not sure yet”', '3 வரை தேர்ந்தெடுக்கவும், அல்லது “இன்னும் முடிவு செய்யவில்லை”']
   },
   chooseFile: ['Choose resume', 'கோப்பைத் தேர்ந்தெடு'],
   changeFile: ['Choose another file', 'வேறு கோப்பைத் தேர்ந்தெடு'],
@@ -84,16 +84,16 @@ export const form = {
   doneNote: ['Our team will contact selected participants.', 'தேர்ந்தெடுக்கப்பட்டவர்களை எங்கள் குழு தொடர்புகொள்ளும்.'],
   home: ['Back to home', 'முகப்புக்குத் திரும்பு'],
   errors: {
-    name: ['Please enter your full name.', 'உங்கள் முழுப் பெயரை உள்ளிடவும்.'],
-    mobile: ['Please enter a valid 10-digit mobile number, for example 98765 43210.', 'சரியான 10 இலக்கக் கைபேசி எண்ணை உள்ளிடவும், எ.கா. 98765 43210.'],
+    name: ['Please enter your full name, using only letters, spaces, dots, hyphens and apostrophes.', 'உங்கள் முழுப் பெயரை உள்ளிடவும். எழுத்துகள், இடைவெளி, புள்ளி, இணைப்புக்குறி, மேற்கோள் குறி மட்டும் பயன்படுத்தவும்.'],
+    mobile: ['Please enter a valid 10-digit mobile number that starts with 6, 7, 8 or 9.', '6, 7, 8 அல்லது 9 இல் தொடங்கும் சரியான 10 இலக்கக் கைபேசி எண்ணை உள்ளிடவும்.'],
     duplicate: ['This number is already registered.', 'இந்த எண் ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது.'],
     email: ['This email does not look right. Please check it, or leave it empty.', 'மின்னஞ்சல் சரியாக இல்லை. சரிபார்க்கவும் அல்லது காலியாக விடவும்.'],
-    age: ['Please enter your age as a whole number, for example 21.', 'உங்கள் வயதை முழு எண்ணாக உள்ளிடவும், எ.கா. 21.'],
+    age: ['Please enter an age from 10 to 60.', '10 முதல் 60 வரையிலான வயதை உள்ளிடவும்.'],
     area: ['Please enter your area or locality.', 'உங்கள் பகுதியை உள்ளிடவும்.'],
     status: ['Please choose your current status.', 'உங்கள் தற்போதைய நிலையைத் தேர்ந்தெடுக்கவும்.'],
     education: ['Please keep this under 200 letters.', '200 எழுத்துகளுக்குள் எழுதவும்.'],
     interests: ['Please choose at least one career interest.', 'ஒரு தொழில் ஆர்வத்தையாவது தேர்ந்தெடுக்கவும்.'],
-    guardianName: ["Please enter your parent or guardian's name.", 'பெற்றோர் அல்லது பாதுகாவலரின் பெயரை உள்ளிடவும்.'],
+    guardianName: ["Please enter your parent or guardian's name, using only letters, spaces, dots, hyphens and apostrophes.", 'பெற்றோர் அல்லது பாதுகாவலரின் பெயரை உள்ளிடவும். எழுத்துகள், இடைவெளி, புள்ளி, இணைப்புக்குறி, மேற்கோள் குறி மட்டும் பயன்படுத்தவும்.'],
     guardianMobile: ['Please enter a valid 10-digit mobile number for your parent or guardian.', 'பெற்றோர் அல்லது பாதுகாவலரின் சரியான 10 இலக்கக் கைபேசி எண்ணை உள்ளிடவும்.'],
     guardianConsent: ['Please tick this box to confirm your parent or guardian agrees.', 'பெற்றோர் அல்லது பாதுகாவலர் சம்மதிக்கிறார் என்பதை உறுதிசெய்ய இதைத் தேர்வுசெய்யவும்.'],
     consent: ['Please tick this box so we can contact you about the programme.', 'நிகழ்ச்சி தொடர்பாக உங்களைத் தொடர்புகொள்ள இதைத் தேர்வுசெய்யவும்.'],

@@ -65,3 +65,5 @@ html[lang=ta] .course-lead{font-size:17px;line-height:1.65}
 @media (max-width:30rem){.picks>div{grid-template-columns:minmax(0,1fr)}}
 html[lang=ta] .course-steps li{font-size:14px}
 @media (max-width:30rem){html[lang=ta] .course-steps li{font-size:12.5px}}
+
+.training .pick:has(:disabled){opacity:.5;cursor:not-allowed;border-color:#A98088}

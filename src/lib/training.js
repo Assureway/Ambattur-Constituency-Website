@@ -1,13 +1,18 @@
+import { nameOk } from './fields.js';
+import { interests } from '../data/training.js';
+
 // Registrations for Initiative 01 go straight from the browser to a private Google Sheet, through this Google Apps Script.
 // The script checks everything again, refuses a number that is already there, and never gives the list back.
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby8tjn9NAeMgwnWeFobH8sKasIzZSEyf3btMBzPyYq9j981FC90bG1MF-wHFkJnI4Nx/exec';
 const WAIT_MS = 90000; // enough for a 2 MB resume on a slow phone
 export const MAX_RESUME = 2 * 1024 * 1024;
+export const MIN_AGE = 10, MAX_AGE = 60, MAX_INTERESTS = 3;
+export const NOT_SURE = interests[interests.length - 1].value;
 
 const tidy = text => text.trim().replace(/\s+/g, ' ');
 // The 10 digits of an Indian mobile number typed in any usual way, or ''
 const digits = text => /^\+?[\d\s().-]+$/.test(text.trim()) && text.replace(/\D/g, '').match(/^(?:91|0)?([6-9]\d{9})$/)?.[1] || '';
-const ageOf = text => { const a = text.trim(); return /^\d{1,3}$/.test(a) && +a >= 5 && +a <= 100 ? +a : null; };
+const ageOf = text => { const a = text.trim(); return /^\d{1,3}$/.test(a) && +a >= MIN_AGE && +a <= MAX_AGE ? +a : null; };
 export const isMinor = v => { const a = ageOf(v.age); return a !== null && a < 18; };
 export const takesResume = v => !!v.status && v.status !== 'School student';
 
@@ -18,18 +23,18 @@ export function check(v) {
   const minor = isMinor(v), named = text => { const n = tidy(text).length; return n >= 2 && n <= 100; };
   const email = tidy(v.email);
   const wrong = {
-    name: !named(v.name),
+    name: !nameOk(v.name),
     mobile: !digits(v.mobile),
     email: email && (email.length > 254 || !/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(email)),
     age: ageOf(v.age) === null,
-    guardianName: minor && !named(v.guardianName),
+    guardianName: minor && !nameOk(v.guardianName),
     guardianMobile: minor && !digits(v.guardianMobile),
     guardianConsent: minor && !v.guardianConsent,
     area: !named(v.area),
     status: !v.status,
     resume: takesResume(v) && v.resume && resumeProblem(v.resume),
     education: tidy(v.education).length > 200,
-    interests: !v.interests.length,
+    interests: !v.interests.length || v.interests.length > MAX_INTERESTS,
     consent: !v.consent
   };
   return Object.fromEntries(Object.entries(wrong).filter(([, x]) => x).map(([k, x]) => [k, x === true ? k : x]));

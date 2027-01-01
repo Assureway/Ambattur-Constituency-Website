@@ -6,6 +6,8 @@ import { grievances, statuses, wards } from '../data/complaint.js';
 import { submitComplaint, trackComplaint } from '../lib/complaints.js';
 import { findDetails, openPage, readPage } from '../lib/letter.js';
 import { canTranscribe, useRecorder } from '../lib/recorder.js';
+import { cleanName, cleanPhone, cleanTicket, nameOk, phoneOk, ticketOk } from '../lib/fields.js';
+import { forgetTicket, keepTicket, myTickets } from '../lib/tickets.js';
 
 const OTHER = '__other__';
 const MAX_FILES = 5, MAX_MB = 25, MAX_PAGES = 3;
@@ -48,18 +50,25 @@ function useFields(prefix, start) {
     return !first;
   };
   const clear = k => setErrors(({ [k]: _, ...rest }) => rest);
-  return { v, set, errors, bind, field, show, clear };
+  const warn = (k, message) => setErrors(o => ({ ...o, [k]: message }));
+  return { v, set, errors, bind, field, show, clear, warn };
 }
 
-const phoneOk = p => /^[6-9]\d{9}$/.test(p);
-const phoneInput = f => ({ ...f.bind('phone'), type: 'tel', inputMode: 'numeric', autoComplete: 'tel-national', onChange: e => f.set('phone', e.target.value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '').slice(0, 12)) });
+const nameHelp = t => t('Use only letters, spaces, dots, hyphens and apostrophes', 'எழுத்துகள், இடைவெளி, புள்ளி, இணைப்புக்குறி (-), மேற்கோள் குறி (\') மட்டும் பயன்படுத்தவும்');
+const phoneHelp = t => t('Enter a 10-digit mobile number that starts with 6, 7, 8 or 9', '6, 7, 8 அல்லது 9 இல் தொடங்கும் 10 இலக்கக் கைபேசி எண்ணை உள்ளிடவும்');
+// What does not belong in the box is not let in; a message says why
+const nameInput = (f, t) => ({ ...f.bind('name'), type: 'text', autoComplete: 'name', maxLength: 100,
+  onChange: e => { const typed = e.target.value, x = cleanName(typed); f.set('name', x); if (x !== typed) f.warn('name', nameHelp(t)); } });
+const phoneInput = (f, t) => ({ ...f.bind('phone'), type: 'tel', inputMode: 'tel', autoComplete: 'tel-national',
+  onChange: e => f.set('phone', cleanPhone(e.target.value)),
+  onBlur: () => { if (f.v.phone && !phoneOk(f.v.phone)) f.warn('phone', phoneHelp(t)); } });
 
 function Person({ f, need }) {
   const { t } = useApp();
   return (
     <>
-      <Field {...f.field('name', t('Full name', 'முழுப் பெயர்'), need)}><input {...f.bind('name')} type="text" autoComplete="name" required={need} placeholder={t('Your full name', 'உங்கள் முழுப் பெயர்')} /></Field>
-      <Field {...f.field('phone', t('Mobile number', 'கைபேசி எண்'), need)}><input {...phoneInput(f)} required={need} placeholder={t('10-digit mobile number', '10 இலக்கக் கைபேசி எண்')} /></Field>
+      <Field {...f.field('name', t('Full name', 'முழுப் பெயர்'), need)}><input {...nameInput(f, t)} required={need} placeholder={t('Your full name', 'உங்கள் முழுப் பெயர்')} /></Field>
+      <Field {...f.field('phone', t('Mobile number', 'கைபேசி எண்'), need)}><input {...phoneInput(f, t)} required={need} placeholder={t('10-digit mobile number', '10 இலக்கக் கைபேசி எண்')} /></Field>
       <Field wide {...f.field('address', t('Address', 'முகவரி'), need)}><input {...f.bind('address')} type="text" autoComplete="street-address" required={need} placeholder={t('House no., street, area, landmark', 'வீட்டு எண், தெரு, பகுதி, அடையாளம்')} /></Field>
     </>
   );
@@ -184,7 +193,7 @@ function useSend(onSent) {
     // The same form sent again keeps its key, so it can never become two complaints
     const text = JSON.stringify(details, (_, x) => x instanceof File ? [x.name, x.size, x.lastModified] : x);
     if (last.current.text !== text) last.current = { text, key: crypto.randomUUID() };
-    try { onSent((await submitComplaint({ ...details, key: last.current.key })).id); } catch (e) { setFailed(e?.message === 'limit' ? 'limit' : 'error'); setBusy(false); }
+    try { const { id } = await submitComplaint({ ...details, key: last.current.key }); keepTicket(id, details.kind); onSent(id); } catch (e) { setFailed(e?.message === 'limit' ? 'limit' : 'error'); setBusy(false); }
   };
   return { busy, failed, send };
 }
@@ -202,13 +211,13 @@ function Written({ active, onSent }) {
   function submit(e) {
     e.preventDefault();
     const missing = {
-      name: t('Enter your full name', 'முழுப் பெயரை உள்ளிடவும்'), phone: t('Enter a 10-digit mobile number', '10 இலக்கக் கைபேசி எண்ணை உள்ளிடவும்'),
+      name: t('Enter your full name', 'முழுப் பெயரை உள்ளிடவும்'), phone: phoneHelp(t),
       address: t('Enter your address', 'முகவரியை உள்ளிடவும்'), ward: t('Select your ward', 'வார்டைத் தேர்ந்தெடுக்கவும்'), street: t('Enter your street', 'தெருவை உள்ளிடவும்'),
       grievance: t('Select a grievance', 'குறையின் வகையைத் தேர்ந்தெடுக்கவும்'),
       otherGrievance: t('Say what the grievance is about', 'குறை எதைப் பற்றியது என்று குறிப்பிடவும்'), category: t('Select a category', 'பிரிவைத் தேர்ந்தெடுக்கவும்'), otherCategory: t('Type the category', 'பிரிவை உள்ளிடவும்'),
       subject: t('Enter a subject', 'பொருளை உள்ளிடவும்'), description: t('Describe your complaint', 'புகாரை விவரிக்கவும்')
     };
-    const wrong = k => k === 'phone' ? !phoneOk(v.phone) : k === 'otherGrievance' ? other && !v[k].trim() : k === 'category' ? !other && !v[k] : k === 'otherCategory' ? v.category === OTHER && !v[k].trim() : !v[k].trim();
+    const wrong = k => k === 'phone' ? !phoneOk(v.phone) : k === 'name' ? !nameOk(v.name) : k === 'otherGrievance' ? other && !v[k].trim() : k === 'category' ? !other && !v[k] : k === 'otherCategory' ? v.category === OTHER && !v[k].trim() : !v[k].trim();
     if (!f.show(Object.fromEntries(Object.entries(missing).filter(([k]) => wrong(k))))) return;
     if (rec.state === 'recording') return rec.stop();
     const { otherGrievance, otherCategory, ...rest } = v;
@@ -260,7 +269,10 @@ function Voice({ active, onSent }) {
 
   function submit(e) {
     e.preventDefault();
-    if (v.phone && !phoneOk(v.phone)) return f.show({ phone: t('Enter a 10-digit mobile number', '10 இலக்கக் கைபேசி எண்ணை உள்ளிடவும்') });
+    const found = {};
+    if (v.name.trim() && !nameOk(v.name)) found.name = nameHelp(t);
+    if (v.phone && !phoneOk(v.phone)) found.phone = phoneHelp(t);
+    if (!f.show(found)) return;
     const { text, ...rest } = v;
     send({ ...rest, kind: 'voice', ward: v.ward ? Number(v.ward) : null, transcript: text.trim(), language: spoken, voice: rec.file });
   }
@@ -318,7 +330,7 @@ function Letter({ onSent }) {
     const text = pages.map((p, n) => p.text || (read ? t(`[Page ${n + 1}: please read the photo]`, `[பக்கம் ${n + 1}: புகைப்படத்தைப் படிக்கவும்]`) : '')).filter(Boolean).join('\n\n');
     const found = { ...findDetails(pages.map(p => p.text).filter(Boolean).join('\n')), text };
     const free = Object.entries(found).filter(([k]) => !touched.current.has(k));
-    free.forEach(([k, x]) => f.set(k, x));
+    free.forEach(([k, x]) => f.set(k, k === 'name' ? cleanName(x).trim().slice(0, 100) : x));
     setFilled(free.filter(([k, x]) => x && k !== 'text').map(([k]) => k));
   }, [pages, reading]);
 
@@ -346,8 +358,8 @@ function Letter({ onSent }) {
     e.preventDefault();
     const found = {};
     if (!pages.length) found.pages = t('Add a photo of your letter', 'உங்கள் கடிதத்தின் புகைப்படத்தைச் சேர்க்கவும்');
-    if (!v.name.trim()) found.name = t('Enter your full name', 'முழுப் பெயரை உள்ளிடவும்');
-    if (!phoneOk(v.phone)) found.phone = t('Enter a 10-digit mobile number', '10 இலக்கக் கைபேசி எண்ணை உள்ளிடவும்');
+    if (!nameOk(v.name)) found.name = t('Enter your full name', 'முழுப் பெயரை உள்ளிடவும்');
+    if (!phoneOk(v.phone)) found.phone = phoneHelp(t);
     if (!v.ward) found.ward = t('Select your ward', 'வார்டைத் தேர்ந்தெடுக்கவும்');
     if (!f.show(found)) return;
     const { text, ...rest } = v;
@@ -391,8 +403,8 @@ function Letter({ onSent }) {
       <fieldset>
         <legend>{t('Your details', 'உங்கள் விவரங்கள்')}</legend>
         {filled.length > 0 && <p className="preview wide">{t('Some details were filled in from your letter. Please check them.', 'சில விவரங்கள் உங்கள் கடிதத்திலிருந்து நிரப்பப்பட்டன. சரிபார்க்கவும்.')}</p>}
-        <Field {...own.field('name', t('Full name', 'முழுப் பெயர்'), true)}><input {...own.bind('name')} type="text" autoComplete="name" maxLength="200" required placeholder={t('Your full name', 'உங்கள் முழுப் பெயர்')} /></Field>
-        <Field {...own.field('phone', t('Mobile number', 'கைபேசி எண்'), true)}><input {...phoneInput(own)} required placeholder={t('10-digit mobile number', '10 இலக்கக் கைபேசி எண்')} /></Field>
+        <Field {...own.field('name', t('Full name', 'முழுப் பெயர்'), true)}><input {...nameInput(own, t)} required placeholder={t('Your full name', 'உங்கள் முழுப் பெயர்')} /></Field>
+        <Field {...own.field('phone', t('Mobile number', 'கைபேசி எண்'), true)}><input {...phoneInput(own, t)} required placeholder={t('10-digit mobile number', '10 இலக்கக் கைபேசி எண்')} /></Field>
         <Place f={own} need="ward" />
         <Field wide {...own.field('address', t('Address', 'முகவரி'))}><input {...own.bind('address')} type="text" autoComplete="street-address" maxLength="500" placeholder={t('House no., street, area, landmark', 'வீட்டு எண், தெரு, பகுதி, அடையாளம்')} /></Field>
       </fieldset>
@@ -433,18 +445,43 @@ function Receipt({ id, kind, onAgain }) {
   );
 }
 
+// The complaints sent from this browser (see lib/tickets.js)
+function MyComplaints({ now }) {
+  const { t, fmtDate } = useApp();
+  const [list, setList] = useState(myTickets);
+  const kinds = { written: t('Complaint', 'புகார்'), voice: t('Voice complaint', 'குரல் புகார்'), letter: t('Letter', 'கடிதம்') };
+  return (
+    <div className="mine">
+      <h2>{t('My complaints', 'என் புகார்கள்')}</h2>
+      <p className="hint">{list.length
+        ? t('Sent from this device. Choose one to see its details. If others use this device, remove the ones you do not want them to see.', 'இந்தச் சாதனத்திலிருந்து அனுப்பியவை. விவரங்களைக் காண ஒன்றைத் தேர்ந்தெடுக்கவும். இந்தச் சாதனத்தைப் பிறரும் பயன்படுத்தினால், அவர்கள் பார்க்கக் கூடாதவற்றை நீக்கவும்.')
+        : t('Complaints you send from this device will be listed here.', 'இந்தச் சாதனத்திலிருந்து நீங்கள் அனுப்பும் புகார்கள் இங்கே பட்டியலிடப்படும்.')}</p>
+      {list.length > 0 && <ul>{list.map(x => (
+        <li key={x.id}>
+          <Link to={'/complaint?tab=track&id=' + x.id} aria-current={x.id === now ? 'true' : undefined}><b>{x.id}</b><small>{kinds[x.kind]}{x.at ? ' · ' + fmtDate(new Date(x.at).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })) : ''}</small></Link>
+          <button type="button" className="remove" aria-label={t('Remove from this list: ', 'பட்டியலிலிருந்து நீக்கு: ') + x.id} onClick={() => setList(forgetTicket(x.id))}>{t('Remove', 'நீக்கு')}</button>
+        </li>
+      ))}</ul>}
+      <p><Link className="plain-link" to="/faq#lost-ticket">{t('Lost your ticket ID?', 'புகார் எண்ணைத் தொலைத்துவிட்டீர்களா?')}</Link></p>
+    </div>
+  );
+}
+
 function Track({ id }) {
   const { t, i, lang } = useApp();
   const [, setParams] = useSearchParams();
   const [text, setText] = useState(id);
+  const [wrong, setWrong] = useState(false); // not written like a ticket ID
   const [found, setFound] = useState(null); // { id, ticket } or { id, failed }
   useEffect(() => {
-    setText(id);
+    setText(id); setWrong(false);
     if (!id) return setFound(null);
+    if (!ticketOk(id)) { setFound(null); return setWrong(true); }
     let old = false;
     trackComplaint(id).then(ticket => old || setFound({ id, ticket }), () => old || setFound({ id, failed: true }));
     return () => { old = true; };
   }, [id]);
+  const go = e => { e.preventDefault(); const x = text.trim().toUpperCase(); if (ticketOk(x)) setParams({ tab: 'track', id: x }); else { setWrong(true); document.getElementById('t-id').focus(); } };
   const when = at => new Date(at).toLocaleString(lang + '-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' });
   const c = found?.ticket;
   const kind = c && grievances.find(g => g.id === c.grievance);
@@ -452,11 +489,12 @@ function Track({ id }) {
 
   return (
     <div className="track-page">
-      <form className="track-form" onSubmit={e => { e.preventDefault(); const x = text.trim().toUpperCase(); if (x) setParams({ tab: 'track', id: x }); }}>
-        <Field id="t-id" label={t('Ticket ID', 'புகார் எண்')}><input id="t-id" type="text" value={text} onChange={e => setText(e.target.value)} placeholder="AMB-RM-2026-7K4M9QX2" autoComplete="off" autoCapitalize="characters" spellCheck="false" /></Field>
+      <form className="track-form" noValidate onSubmit={go}>
+        <Field id="t-id" label={t('Ticket ID', 'புகார் எண்')}><input id="t-id" type="text" value={text} onChange={e => { setText(cleanTicket(e.target.value)); setWrong(false); }} aria-invalid={wrong} aria-describedby={wrong ? 't-id-error' : undefined} placeholder="AMB-RM-2026-7K4M9QX2" autoComplete="off" autoCapitalize="characters" spellCheck="false" /></Field>
         <button className="load-more">{t('Track', 'கண்காணி')}</button>
       </form>
       <p className="hint">{t('You were shown the ticket ID after submitting your complaint.', 'புகாரைச் சமர்ப்பித்த பிறகு புகார் எண் காட்டப்பட்டது.')}</p>
+      {wrong && <p className="field-error" id="t-id-error" role="alert">{t('Enter the full ticket ID. It looks like AMB-RM-2026-7K4M9QX2.', 'முழுப் புகார் எண்ணை உள்ளிடவும். அது AMB-RM-2026-7K4M9QX2 போல இருக்கும்.')}</p>}
       <div role="status">
         {found?.failed && <p className="field-error">{t('Something went wrong. Please try again.', 'பிழை ஏற்பட்டது. மீண்டும் முயலவும்.')}</p>}
         {found && !found.failed && !c && <div className="none"><b>{t('Ticket not found', 'புகார் எண் கிடைக்கவில்லை')}</b><p>{t('Check the ID and try again. Capital or small letters both work.', 'எண்ணைச் சரிபார்த்து மீண்டும் முயலவும்.')}</p></div>}
@@ -481,6 +519,7 @@ function Track({ id }) {
           </ol>
         </article>}
       </div>
+      <MyComplaints now={id} />
     </div>
   );
 }

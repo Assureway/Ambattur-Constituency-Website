@@ -5,11 +5,12 @@
 // The dashboard also had 282 open, 690 closed and 71 rejected; these are in the total but not shown.
 export const stats = { registered: 2776, resolved: 906, in_progress: 248, under_review: 579 };
 
-// Logos in the welcome banner. Facebook: put the page address between the quotes; until then the logo only shows a message.
+// Logos in the welcome banner. One without a url only shows a message.
 export const socials = [
   { name: 'Instagram', url: 'https://www.instagram.com/ambattur_g_balamurugan_mla/' },
   { name: 'X', url: 'https://x.com/Ambatturbalatvk' },
-  { name: 'Facebook', url: '' }
+  { name: 'Facebook', url: 'https://www.facebook.com/p/Ambattur-G-Balamurugan-61588302561767/' },
+  { name: 'YouTube', url: 'https://www.youtube.com/@TvkChennaivirtualwarriors' }
 ];
 
 // The Namma MLA app

@@ -38,6 +38,7 @@ const names = [
   [/^\/training-registration/, 'Back to registration', 'பதிவுக்குத் திரும்பு'],
   [/^\/complaint/, 'Back to complaint', 'புகாருக்குத் திரும்பு'],
   [/^\/contact/, 'Back to contact', 'தொடர்புக்குத் திரும்பு'],
+  [/^\/faq/, 'Back to questions', 'கேள்விகள் பக்கத்திற்குத் திரும்பு'],
   [/^\/privacy/, 'Back to privacy', 'தனியுரிமைக்குத் திரும்பு'],
   [/^\/terms/, 'Back to terms of use', 'பயன்பாட்டு விதிமுறைகளுக்குத் திரும்பு']
 ];

@@ -7,6 +7,7 @@ import AnnouncementDetail from './pages/AnnouncementDetail.jsx';
 import Videos from './pages/Videos.jsx';
 import VideoDetail from './pages/VideoDetail.jsx';
 import InitiativeDetail from './pages/InitiativeDetail.jsx';
+import Faq from './pages/Faq.jsx';
 import Contact from './pages/Contact.jsx';
 import Complaint from './pages/Complaint.jsx';
 import { AllSchemes, FindSchemes, SchemeResults, Schemes } from './pages/Schemes.jsx';
@@ -40,6 +41,7 @@ export default function App() {
         <Route path="schemes/all" element={<AllSchemes />} />
         <Route path="training-registration" element={<Training />} />
         <Route path="complaint" element={<Complaint />} />
+        <Route path="faq" element={<Faq />} />
         <Route path="contact" element={<Contact />} />
         <Route path="privacy" element={<Privacy />} />
         <Route path="terms" element={<Terms />} />
